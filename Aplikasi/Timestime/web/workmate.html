@@ -1,0 +1,2979 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>FIRST LOGISTICS WORKMATE — Smart Tools for Faster Logistics Work</title>
+    <link rel="icon" href="https://img.icons8.com/color/96/delivery.png" type="image/png">
+
+    <!-- Libraries: SheetJS (Excel), JSZip (ZIP Photos), ZXing (Barcode Scanner) -->
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@zxing/library@0.20.0/umd/index.min.js"></script>
+
+    <style>
+        :root {
+            --navy-dark: #070D1B;
+            --navy-surface: #0E172E;
+            --navy-card: #15223E;
+            --navy-border: #1E2E52;
+            --navy-hover: #1A294B;
+            --brand-blue: #0288D1;
+            --brand-blue-glow: rgba(2, 136, 209, 0.3);
+            --brand-orange: #FF6600;
+            --brand-orange-glow: rgba(255, 102, 0, 0.3);
+            --accent-green: #00E676;
+            --accent-green-dark: #00B359;
+            --accent-red: #FF3B30;
+            --text-white: #FFFFFF;
+            --text-gray: #94A3B8;
+            --text-silver: #CBD5E1;
+            --bg-body: #070D1B;
+            --text-main: #FFFFFF;
+            --card-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+        }
+
+        body.light-mode {
+            --navy-dark: #F1F5F9;
+            --navy-surface: #FFFFFF;
+            --navy-card: #F8FAFC;
+            --navy-border: #CBD5E1;
+            --navy-hover: #E2E8F0;
+            --brand-blue: #0288D1;
+            --brand-blue-glow: rgba(2, 136, 209, 0.2);
+            --brand-orange: #FF6600;
+            --brand-orange-glow: rgba(255, 102, 0, 0.2);
+            --accent-green: #009944;
+            --accent-green-dark: #007A37;
+            --accent-red: #D32F2F;
+            --text-white: #0F172A;
+            --text-gray: #64748B;
+            --text-silver: #475569;
+            --bg-body: #F4F6F9;
+            --text-main: #0F172A;
+            --card-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+        }
+
+        html {
+            width: 100%;
+            max-width: 100vw;
+            overflow-x: hidden !important;
+            touch-action: pan-y;
+            -webkit-text-size-adjust: 100%;
+        }
+
+        body {
+            width: 100%;
+            max-width: 100vw;
+            overflow-x: hidden !important;
+            touch-action: pan-y;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            min-height: 100vh;
+            padding-bottom: 70px;
+            font-size: 14px;
+            line-height: 1.45;
+            position: relative;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            max-width: 100%;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 100vw;
+            overflow-x: hidden;
+            margin: 0 auto;
+            padding: 10px 12px;
+        }
+
+        /* Header App Bar */
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--navy-surface);
+            border: 1px solid var(--navy-border);
+            border-radius: 16px;
+            padding: 10px 12px;
+            margin-bottom: 12px;
+            box-shadow: var(--card-shadow);
+            width: 100%;
+        }
+
+        .brand-box {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+        }
+
+        .logo-circle-img {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--brand-orange);
+            box-shadow: 0 4px 12px var(--brand-orange-glow);
+            flex-shrink: 0;
+        }
+
+        .brand-titles {
+            min-width: 0;
+        }
+
+        .brand-titles h1 {
+            font-size: 13.5px;
+            font-weight: 900;
+            letter-spacing: 0.3px;
+            color: var(--text-white);
+            line-height: 1.2;
+            white-space: nowrap;
+        }
+
+        .brand-titles p {
+            font-size: 10px;
+            color: var(--brand-orange);
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+
+        .icon-btn {
+            background: var(--navy-card);
+            border: 1px solid var(--navy-border);
+            color: var(--text-white);
+            border-radius: 10px;
+            padding: 7px 9px;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            transition: all 0.15s ease;
+            white-space: nowrap;
+        }
+
+        .icon-btn:active {
+            transform: scale(0.96);
+            background: var(--navy-hover);
+        }
+
+        /* Top Nav Tabs */
+        .nav-tabs {
+            display: flex;
+            width: 100%;
+            gap: 6px;
+            margin-bottom: 14px;
+        }
+
+        .tab-nav-btn {
+            flex: 1 1 0;
+            min-width: 0;
+            background: var(--navy-surface);
+            border: 1px solid var(--navy-border);
+            color: var(--text-gray);
+            border-radius: 12px;
+            padding: 10px 4px;
+            font-size: 11.5px;
+            font-weight: 800;
+            cursor: pointer;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .tab-nav-btn.active {
+            background: var(--brand-blue);
+            color: white;
+            border-color: var(--brand-blue);
+            box-shadow: 0 4px 12px var(--brand-blue-glow);
+        }
+
+        .tab-badge {
+            background: rgba(255, 255, 255, 0.25);
+            padding: 1px 5px;
+            border-radius: 999px;
+            font-size: 9.5px;
+        }
+
+        /* Card Container */
+        .card {
+            background: var(--navy-surface);
+            border: 1px solid var(--navy-border);
+            border-radius: 16px;
+            padding: 14px;
+            margin-bottom: 12px;
+            box-shadow: var(--card-shadow);
+        }
+
+        .card-title {
+            font-size: 13px;
+            font-weight: 800;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            color: var(--text-white);
+            letter-spacing: 0.2px;
+        }
+
+        .badge {
+            font-size: 10px;
+            font-weight: 800;
+            padding: 3px 8px;
+            border-radius: 999px;
+            background: rgba(0, 230, 118, 0.15);
+            color: var(--accent-green);
+            border: 1px solid var(--accent-green);
+            text-transform: uppercase;
+        }
+
+        /* Step 1: Scanner Section */
+        .awb-input-group {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 8px;
+        }
+
+        .text-input {
+            flex: 1;
+            min-width: 0;
+            background: var(--navy-card);
+            border: 1.5px solid var(--navy-border);
+            border-radius: 12px;
+            padding: 11px 12px;
+            color: var(--text-white);
+            font-size: 14.5px;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+            font-family: monospace;
+            text-transform: uppercase;
+        }
+
+        .text-input:focus {
+            outline: none;
+            border-color: var(--brand-blue);
+        }
+
+        .btn-scan {
+            background: var(--brand-orange);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            padding: 0 14px;
+            font-weight: bold;
+            font-size: 12.5px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+            box-shadow: 0 3px 8px var(--brand-orange-glow);
+        }
+
+        .btn-scan:active {
+            transform: scale(0.96);
+        }
+
+        .scanner-viewport-box {
+            position: relative;
+            width: 100%;
+            height: 220px;
+            border-radius: 12px;
+            overflow: hidden;
+            background: #000;
+            display: none;
+            margin-bottom: 10px;
+            border: 2px solid var(--brand-orange);
+        }
+
+        .scanner-viewport-box video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .scanner-reticle {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 82%;
+            height: 55%;
+            border: 2px dashed rgba(255, 102, 0, 0.9);
+            border-radius: 10px;
+            box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.45);
+        }
+
+        .close-scanner-btn {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            background: rgba(0,0,0,0.75);
+            color: white;
+            border: 1px solid rgba(255,255,255,0.3);
+            border-radius: 8px;
+            padding: 5px 10px;
+            font-size: 11px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .dup-alert {
+            display: none;
+            background: rgba(255, 59, 48, 0.12);
+            border: 1px solid var(--accent-red);
+            border-radius: 10px;
+            padding: 8px 12px;
+            color: var(--accent-red);
+            font-size: 11.5px;
+            font-weight: bold;
+            margin-top: 6px;
+        }
+
+        /* Voice Dimension Input Card */
+        .voice-section {
+            background: linear-gradient(180deg, rgba(2, 136, 209, 0.08), transparent);
+            border: 1.5px solid rgba(2, 136, 209, 0.35);
+            border-radius: 14px;
+            padding: 12px;
+            margin-bottom: 12px;
+        }
+
+        .voice-btn-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 10px;
+        }
+
+        .mic-btn {
+            width: 54px;
+            height: 54px;
+            border-radius: 50%;
+            background: var(--brand-blue);
+            color: white;
+            border: none;
+            font-size: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 14px var(--brand-blue-glow);
+            transition: all 0.2s;
+            flex-shrink: 0;
+        }
+
+        .mic-btn.recording {
+            background: var(--accent-red);
+            animation: pulse-rec 1.2s infinite;
+        }
+
+        @keyframes pulse-rec {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 59, 48, 0.7); }
+            70% { transform: scale(1.08); box-shadow: 0 0 0 12px rgba(255, 59, 48, 0); }
+            100% { transform: scale(1); }
+        }
+
+        .voice-guide {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .voice-guide h3 {
+            font-size: 12.5px;
+            font-weight: 800;
+            color: var(--text-white);
+            margin-bottom: 2px;
+        }
+
+        .voice-guide p {
+            font-size: 11px;
+            color: var(--text-gray);
+            line-height: 1.35;
+        }
+
+        .speech-transcript-box {
+            background: var(--navy-card);
+            border: 1px dashed var(--navy-border);
+            border-radius: 10px;
+            padding: 8px 12px;
+            font-size: 12px;
+            color: var(--accent-green);
+            font-weight: bold;
+            min-height: 36px;
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+            word-break: break-word;
+        }
+
+        /* Dimension 3 Boxes Grid */
+        .dim-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .dim-box {
+            background: var(--navy-card);
+            border: 1px solid var(--navy-border);
+            border-radius: 12px;
+            padding: 8px 6px;
+            text-align: center;
+        }
+
+        .dim-box label {
+            font-size: 10px;
+            font-weight: 800;
+            color: var(--text-gray);
+            display: block;
+            margin-bottom: 2px;
+            text-transform: uppercase;
+        }
+
+        .dim-box input {
+            width: 100%;
+            background: transparent;
+            border: none;
+            color: var(--text-white);
+            font-size: 18px;
+            font-weight: 900;
+            text-align: center;
+            outline: none;
+        }
+
+        .dim-box .dim-stepper {
+            display: flex;
+            justify-content: center;
+            gap: 4px;
+            margin-top: 4px;
+        }
+
+        .dim-step-btn {
+            background: var(--navy-surface);
+            border: 1px solid var(--navy-border);
+            color: var(--text-gray);
+            border-radius: 6px;
+            padding: 2px 7px;
+            font-size: 10px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        /* Weight Row */
+        .weight-row {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        @media (max-width: 380px) {
+            .weight-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .input-labeled-box {
+            background: var(--navy-card);
+            border: 1px solid var(--navy-border);
+            border-radius: 12px;
+            padding: 8px 12px;
+        }
+
+        .input-labeled-box label {
+            font-size: 10.5px;
+            font-weight: 700;
+            color: var(--text-gray);
+            display: block;
+            margin-bottom: 3px;
+        }
+
+        .input-with-unit {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .input-with-unit input {
+            flex: 1;
+            min-width: 0;
+            background: transparent;
+            border: none;
+            color: var(--text-white);
+            font-size: 17px;
+            font-weight: 900;
+            outline: none;
+        }
+
+        .input-with-unit span {
+            color: var(--brand-orange);
+            font-weight: 800;
+            font-size: 12px;
+        }
+
+        /* Quick Preset Buttons */
+        .preset-row {
+            display: flex;
+            gap: 6px;
+            margin-top: 6px;
+            overflow-x: auto;
+        }
+
+        .preset-btn {
+            background: var(--navy-surface);
+            border: 1px solid var(--navy-border);
+            color: var(--text-gray);
+            border-radius: 6px;
+            padding: 3px 8px;
+            font-size: 10px;
+            font-weight: bold;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .preset-btn.active {
+            background: var(--brand-blue);
+            color: white;
+            border-color: var(--brand-blue);
+        }
+
+        /* Results Display Card */
+        .results-card {
+            background: linear-gradient(135deg, rgba(0, 230, 118, 0.08), rgba(2, 136, 209, 0.08));
+            border: 1.5px solid var(--accent-green);
+            border-radius: 14px;
+            padding: 12px;
+            margin-bottom: 12px;
+        }
+
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+            text-align: center;
+        }
+
+        @media (max-width: 420px) {
+            .results-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .res-item.highlight {
+                grid-column: span 2;
+                margin-top: 4px;
+                padding-top: 6px;
+                border-top: 1px dashed rgba(0, 230, 118, 0.3);
+            }
+        }
+
+        .res-item .res-lbl {
+            font-size: 10px;
+            font-weight: 700;
+            color: var(--text-gray);
+            margin-bottom: 2px;
+        }
+
+        .res-item .res-val {
+            font-size: 15px;
+            font-weight: 900;
+            color: var(--text-white);
+        }
+
+        .res-item.highlight .res-val {
+            color: var(--accent-green);
+            font-size: 18px;
+        }
+
+        /* Photo Capture & Management Section */
+        .photo-picker-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .photo-slot {
+            aspect-ratio: 1;
+            border-radius: 12px;
+            background: var(--navy-card);
+            border: 1.5px dashed var(--navy-border);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            cursor: pointer;
+            overflow: hidden;
+            transition: border-color 0.15s;
+        }
+
+        .photo-slot:hover {
+            border-color: var(--brand-blue);
+        }
+
+        .photo-slot img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .photo-slot-empty {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            color: var(--text-gray);
+            text-align: center;
+            padding: 4px;
+        }
+
+        .photo-slot-empty span.icon {
+            font-size: 22px;
+        }
+
+        .photo-slot-empty span.txt {
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+        .photo-overlay-actions {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(7, 13, 27, 0.88);
+            backdrop-filter: blur(4px);
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            padding: 4px 2px;
+        }
+
+        .photo-action-btn {
+            background: transparent;
+            border: none;
+            color: white;
+            font-size: 12px;
+            padding: 3px 6px;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+
+        .photo-action-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .photo-action-btn.del {
+            color: var(--accent-red);
+        }
+
+        .photo-action-btn.save {
+            color: var(--accent-green);
+        }
+
+        /* Auto-save to phone memory checkbox */
+        .save-memory-option {
+            background: rgba(0, 230, 118, 0.08);
+            border: 1px solid rgba(0, 230, 118, 0.3);
+            border-radius: 10px;
+            padding: 8px 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+            cursor: pointer;
+            font-size: 11.5px;
+            font-weight: 700;
+            color: var(--text-white);
+        }
+
+        .save-memory-option input[type="checkbox"] {
+            width: 17px;
+            height: 17px;
+            accent-color: var(--accent-green);
+            cursor: pointer;
+        }
+
+        /* Action Save Bar */
+        .action-save-btn {
+            width: 100%;
+            background: var(--accent-green);
+            color: #070D1B;
+            border: none;
+            border-radius: 14px;
+            padding: 15px;
+            font-size: 14.5px;
+            font-weight: 900;
+            letter-spacing: 0.3px;
+            cursor: pointer;
+            box-shadow: 0 4px 14px rgba(0, 230, 118, 0.35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.15s;
+        }
+
+        .action-save-btn:active {
+            transform: scale(0.98);
+            background: var(--accent-green-dark);
+        }
+
+        /* Table & History View */
+        .history-controls {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+            width: 100%;
+        }
+
+        .search-box {
+            flex: 1 1 100%;
+            width: 100%;
+            min-width: 0;
+            background: var(--navy-card);
+            border: 1px solid var(--navy-border);
+            border-radius: 10px;
+            padding: 8px 12px;
+            color: var(--text-white);
+            font-size: 12.5px;
+        }
+
+        /* Mobile Cards for History */
+        .history-cards-container {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .package-card {
+            background: var(--navy-card);
+            border: 1px solid var(--navy-border);
+            border-radius: 14px;
+            padding: 12px;
+            transition: border-color 0.2s;
+        }
+
+        .package-card:hover {
+            border-color: var(--brand-blue);
+        }
+
+        .pkg-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            border-bottom: 1px dashed var(--navy-border);
+            padding-bottom: 6px;
+        }
+
+        .pkg-awb {
+            font-size: 14px;
+            font-weight: 900;
+            color: var(--brand-orange);
+            font-family: monospace;
+            letter-spacing: 0.5px;
+        }
+
+        .pkg-time {
+            font-size: 10.5px;
+            color: var(--text-gray);
+        }
+
+        .pkg-body {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            font-size: 12px;
+            margin-bottom: 10px;
+        }
+
+        .pkg-stat-item .lbl {
+            font-size: 10px;
+            color: var(--text-gray);
+            margin-bottom: 1px;
+        }
+
+        .pkg-stat-item .val {
+            font-weight: bold;
+            color: var(--text-white);
+        }
+
+        .pkg-stat-item.charged .val {
+            color: var(--accent-green);
+            font-size: 13.5px;
+            font-weight: 900;
+        }
+
+        .pkg-photos-strip {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 10px;
+            overflow-x: auto;
+            padding-bottom: 4px;
+        }
+
+        .pkg-thumb {
+            width: 52px;
+            height: 52px;
+            border-radius: 8px;
+            object-fit: cover;
+            border: 1px solid var(--navy-border);
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .pkg-actions {
+            display: flex;
+            gap: 6px;
+            justify-content: flex-end;
+            border-top: 1px solid var(--navy-border);
+            padding-top: 8px;
+        }
+
+        .btn-card-action {
+            background: var(--navy-surface);
+            border: 1px solid var(--navy-border);
+            color: var(--text-white);
+            border-radius: 8px;
+            padding: 6px 10px;
+            font-size: 11.5px;
+            font-weight: bold;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .btn-card-action:active {
+            transform: scale(0.96);
+        }
+
+        .btn-card-action.del {
+            color: var(--accent-red);
+            border-color: rgba(255, 59, 48, 0.4);
+            background: rgba(255, 59, 48, 0.08);
+        }
+
+        .btn-card-action.edit {
+            color: var(--brand-blue);
+            border-color: rgba(2, 136, 209, 0.4);
+            background: rgba(2, 136, 209, 0.08);
+        }
+
+        .btn-card-action.save-mem {
+            color: var(--accent-green);
+            border-color: rgba(0, 230, 118, 0.4);
+            background: rgba(0, 230, 118, 0.08);
+        }
+
+        /* Dashboard Stat Cards */
+        .dash-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .dash-card {
+            background: var(--navy-surface);
+            border: 1px solid var(--navy-border);
+            border-radius: 14px;
+            padding: 12px;
+            box-shadow: var(--card-shadow);
+        }
+
+        .dash-card .dash-num {
+            font-size: 22px;
+            font-weight: 900;
+            color: var(--text-white);
+            margin-top: 4px;
+        }
+
+        .dash-card.green .dash-num { color: var(--accent-green); }
+        .dash-card.orange .dash-num { color: var(--brand-orange); }
+        .dash-card.blue .dash-num { color: var(--brand-blue); }
+
+        /* Toast Popup Notification */
+        .toast-notif {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--navy-surface);
+            border: 1.5px solid var(--accent-green);
+            color: var(--text-white);
+            padding: 10px 20px;
+            border-radius: 999px;
+            font-size: 12.5px;
+            font-weight: bold;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.6);
+            display: none;
+            z-index: 9999;
+            text-align: center;
+            max-width: 90vw;
+        }
+
+        /* Modal Overlay & Box Styling */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(3, 7, 18, 0.88);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 14px;
+            z-index: 99999;
+            box-sizing: border-box;
+        }
+
+        .modal-box {
+            background: var(--navy-surface);
+            border: 1.5px solid var(--navy-border);
+            border-radius: 18px;
+            max-width: 500px;
+            width: 100%;
+            max-height: 85vh;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.7);
+            padding: 16px;
+            position: relative;
+            box-sizing: border-box;
+            color: var(--text-main);
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-bottom: 12px;
+            margin-bottom: 12px;
+            border-bottom: 1px solid var(--navy-border);
+        }
+
+        .modal-header h2 {
+            font-size: 14px;
+            font-weight: 900;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin: 0;
+        }
+
+        .modal-footer {
+            padding-top: 14px;
+            margin-top: 14px;
+            border-top: 1px solid var(--navy-border);
+            display: flex;
+            gap: 8px;
+        }
+
+        /* Detail Modal Internal Cards */
+        .detail-awb-banner {
+            background: var(--navy-card);
+            border: 1.5px solid var(--navy-border);
+            border-radius: 14px;
+            padding: 12px;
+            margin-bottom: 10px;
+        }
+
+        .detail-awb-title {
+            font-size: 10px;
+            color: var(--text-gray);
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            margin-bottom: 2px;
+        }
+
+        .detail-awb-value {
+            font-size: 18px;
+            font-weight: 900;
+            color: var(--brand-orange);
+            font-family: monospace;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .detail-meta-row {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 6px;
+            flex-wrap: wrap;
+        }
+
+        .detail-meta-badge {
+            background: var(--navy-surface);
+            border: 1px solid var(--navy-border);
+            color: var(--text-silver);
+            padding: 3px 8px;
+            border-radius: 6px;
+            font-size: 10.5px;
+            font-weight: bold;
+        }
+
+        .detail-hero-charged {
+            background: linear-gradient(135deg, rgba(0, 230, 118, 0.15), rgba(2, 136, 209, 0.12));
+            border: 2px solid var(--accent-green);
+            border-radius: 14px;
+            padding: 12px 14px;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .detail-hero-charged .lbl {
+            font-size: 10.5px;
+            font-weight: 800;
+            color: var(--text-gray);
+            text-transform: uppercase;
+            margin-bottom: 3px;
+        }
+
+        .detail-hero-charged .val {
+            font-size: 26px;
+            font-weight: 900;
+            color: var(--accent-green);
+            letter-spacing: 0.5px;
+        }
+
+        .detail-hero-charged .note {
+            font-size: 11px;
+            color: var(--text-main);
+            margin-top: 4px;
+            line-height: 1.35;
+        }
+
+        .detail-grid-breakdown {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .detail-info-card {
+            background: var(--navy-card);
+            border: 1px solid var(--navy-border);
+            border-radius: 12px;
+            padding: 8px 10px;
+        }
+
+        .detail-info-card .card-lbl {
+            font-size: 10px;
+            font-weight: 800;
+            color: var(--text-gray);
+            text-transform: uppercase;
+            margin-bottom: 2px;
+        }
+
+        .detail-info-card .card-val {
+            font-size: 13.5px;
+            font-weight: 900;
+            color: var(--text-main);
+        }
+
+        .detail-info-card .card-sub {
+            font-size: 9.5px;
+            color: var(--text-gray);
+            margin-top: 2px;
+        }
+
+        .detail-photos-section {
+            background: var(--navy-card);
+            border: 1px solid var(--navy-border);
+            border-radius: 14px;
+            padding: 12px;
+            margin-bottom: 8px;
+        }
+
+        .detail-photos-title {
+            font-size: 11.5px;
+            font-weight: 800;
+            color: var(--text-main);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .detail-photo-card {
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid var(--navy-border);
+            margin-bottom: 8px;
+            background: #000;
+        }
+
+        .detail-photo-card img {
+            width: 100%;
+            max-height: 240px;
+            object-fit: contain;
+            display: block;
+            cursor: pointer;
+        }
+
+        .detail-photo-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 8px 10px;
+            background: var(--navy-surface);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- App Header -->
+        <header>
+            <div class="brand-box">
+                <img src="logo_volume_kilo.jpg" alt="Volume & Kilo" class="logo-circle-img" />
+                <div class="brand-titles">
+                    <h1>VOLUME & KILO</h1>
+                    <p>First Logistics WorkMate</p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button class="icon-btn" onclick="toggleTheme()" title="Ganti Tema">&#9681; Tema</button>
+                <button class="icon-btn" onclick="openSettingsModal()" title="Pengaturan">&#9881; Config</button>
+            </div>
+        </header>
+
+        <!-- Top Navigation Tabs -->
+        <div class="nav-tabs">
+            <button class="tab-nav-btn active" id="tabNavScan" onclick="switchNavTab('scan')">
+                &#128247; Scan & Ukur
+            </button>
+            <button class="tab-nav-btn" id="tabNavHistory" onclick="switchNavTab('history')">
+                &#128203; Riwayat <span class="tab-badge" id="totalHeaderCount">0</span>
+            </button>
+            <button class="tab-nav-btn" id="tabNavDash" onclick="switchNavTab('dash')">
+                &#128202; Dashboard
+            </button>
+        </div>
+
+        <!-- =================================================================== -->
+        <!-- TAB 1: WORKFLOW UTAMA (SCAN -> DIMENSI & BERAT -> FOTO -> SIMPAN) -->
+        <!-- =================================================================== -->
+        <div id="sectionScan">
+            <!-- Step 1: Scan AWB Card -->
+            <div class="card">
+                <div class="card-title">
+                    <span>1. NOMOR AWB PAKET</span>
+                    <span class="badge" id="scanStatusBadge">SIAP SCAN</span>
+                </div>
+
+                <div class="awb-input-group">
+                    <input type="text" id="inputAwb" class="text-input" placeholder="Scan Barcode / ketik AWB..." autocomplete="off">
+                    <button class="btn-scan" onclick="toggleCameraScanner()">
+                        <span id="scanBtnIcon">&#128247;</span>
+                        <span id="scanBtnText">Kamera</span>
+                    </button>
+                    <button class="icon-btn" onclick="clearAwbInput()" title="Bersihkan">&#10006;</button>
+                </div>
+
+                <!-- Camera Barcode Viewport -->
+                <div class="scanner-viewport-box" id="scannerViewport">
+                    <video id="scannerVideo" playsinline></video>
+                    <div class="scanner-reticle"></div>
+                    <button class="close-scanner-btn" onclick="stopCameraScanner()">&#10006; Tutup Kamera</button>
+                </div>
+
+                <div id="duplicateWarning" class="dup-alert">
+                    &#9888; Peringatan: Nomor AWB ini sudah pernah dicatat dalam riwayat!
+                </div>
+            </div>
+
+            <!-- Step 2: Voice Dimension & Weight Input -->
+            <div class="card">
+                <div class="card-title">
+                    <span>2. DIMENSI & BERAT AKTUAL</span>
+                    <span style="font-size:11px; color:var(--brand-blue); font-weight:800;" id="modeChainedLabel">Voice: Normal</span>
+                </div>
+
+                <!-- Voice Dimension Banner -->
+                <div class="voice-section">
+                    <div class="voice-btn-container">
+                        <button class="mic-btn" id="btnMic" onclick="toggleVoiceInput()" title="Tekan & Ucapkan">
+                            &#127908;
+                        </button>
+                        <div class="voice-guide">
+                            <h3 id="micStatusText">Tekan Mic & Ucapkan Angka</h3>
+                            <p id="micHelpText">Contoh: <strong>"50 70 80"</strong> atau <strong>"50 70 80 berat 8 kilo"</strong></p>
+                        </div>
+                    </div>
+                    <div class="speech-transcript-box" id="transcriptBox">
+                        <span style="color:var(--text-gray); font-weight:normal;">Menunggu input suara...</span>
+                    </div>
+
+                    <div style="display: flex; gap: 6px;">
+                        <button class="icon-btn" style="flex:1;" onclick="toggleChainedVoiceMode()" id="btnChainedVoice">
+                            &#128257; Mode Berantai: <span id="chainedStatus" style="color:var(--text-gray);">Nonaktif</span>
+                        </button>
+                        <button class="icon-btn" onclick="clearDimensionInputs()">&#10006; Reset</button>
+                    </div>
+                </div>
+
+                <!-- 3 Dimension Manual Boxes -->
+                <div class="dim-grid">
+                    <div class="dim-box">
+                        <label>Panjang (cm)</label>
+                        <input type="number" id="dimLength" placeholder="0" min="0" step="any" oninput="calculateVolumes()">
+                        <div class="dim-stepper">
+                            <button class="dim-step-btn" onclick="stepDim('dimLength', -5)">-5</button>
+                            <button class="dim-step-btn" onclick="stepDim('dimLength', 5)">+5</button>
+                        </div>
+                    </div>
+                    <div class="dim-box">
+                        <label>Lebar (cm)</label>
+                        <input type="number" id="dimWidth" placeholder="0" min="0" step="any" oninput="calculateVolumes()">
+                        <div class="dim-stepper">
+                            <button class="dim-step-btn" onclick="stepDim('dimWidth', -5)">-5</button>
+                            <button class="dim-step-btn" onclick="stepDim('dimWidth', 5)">+5</button>
+                        </div>
+                    </div>
+                    <div class="dim-box">
+                        <label>Tinggi (cm)</label>
+                        <input type="number" id="dimHeight" placeholder="0" min="0" step="any" oninput="calculateVolumes()">
+                        <div class="dim-stepper">
+                            <button class="dim-step-btn" onclick="stepDim('dimHeight', -5)">-5</button>
+                            <button class="dim-step-btn" onclick="stepDim('dimHeight', 5)">+5</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Actual Weight & Divisor Box -->
+                <div class="weight-row">
+                    <div class="input-labeled-box">
+                        <label>Berat Aktual (Timbangan)</label>
+                        <div class="input-with-unit">
+                            <input type="number" id="inputActualWeight" placeholder="0.0" min="0" step="any" oninput="calculateVolumes()">
+                            <span>KG</span>
+                        </div>
+                    </div>
+                    <div class="input-labeled-box">
+                        <label>Pembagi Volumetrik</label>
+                        <div class="input-with-unit">
+                            <input type="number" id="inputDivisor" value="6000" min="1000" step="500" oninput="calculateVolumes()">
+                            <span style="font-size:10px; color:var(--text-gray);">DIVISOR</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Preset Divisor -->
+                <div style="margin-bottom: 12px;">
+                    <div style="font-size:10px; color:var(--text-gray); font-weight:bold; margin-bottom:4px;">PRESET PEMBAGI CEPAT:</div>
+                    <div class="preset-row">
+                        <button class="preset-btn active" id="preset6000" onclick="setDivisorPreset(6000)">6.000 (Reguler)</button>
+                        <button class="preset-btn" id="preset5000" onclick="setDivisorPreset(5000)">5.000 (Express)</button>
+                        <button class="preset-btn" id="preset4000" onclick="setDivisorPreset(4000)">4.000 (Cargo/Darat)</button>
+                    </div>
+                </div>
+
+                <!-- Automatic Results Calculation Display -->
+                <div class="results-card">
+                    <div class="results-grid">
+                        <div class="res-item">
+                            <div class="res-lbl">Volume Kubikasi</div>
+                            <div class="res-val" id="resVolume">0 cm³</div>
+                            <div style="font-size:9.5px; color:var(--text-gray);" id="resVolumeM3">0.000 m³</div>
+                        </div>
+                        <div class="res-item">
+                            <div class="res-lbl">Berat Volumetrik</div>
+                            <div class="res-val" id="resVolWeight">0.00 kg</div>
+                        </div>
+                        <div class="res-item highlight">
+                            <div class="res-lbl">&#9878; Berat Dikenakan</div>
+                            <div class="res-val" id="resChargedWeight">0.00 kg</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 3: Foto Fisik Barang (Opsional & Update Foto) -->
+            <div class="card">
+                <div class="card-title">
+                    <span>3. FOTO DOKUMENTASI FISIK (OPSIONAL)</span>
+                    <span style="font-size:11px; color:var(--text-gray);" id="photoCountLabel">0 / 3 Foto</span>
+                </div>
+
+                <!-- 3 Photo Slots -->
+                <div class="photo-picker-row" id="photoRow">
+                    <div class="photo-slot" id="photoSlot0" onclick="triggerPhotoPick(0)">
+                        <div class="photo-slot-empty">
+                            <span class="icon">&#128247;</span>
+                            <span class="txt">+ Foto 1</span>
+                        </div>
+                    </div>
+                    <div class="photo-slot" id="photoSlot1" onclick="triggerPhotoPick(1)">
+                        <div class="photo-slot-empty">
+                            <span class="icon">&#128247;</span>
+                            <span class="txt">+ Foto 2</span>
+                        </div>
+                    </div>
+                    <div class="photo-slot" id="photoSlot2" onclick="triggerPhotoPick(2)">
+                        <div class="photo-slot-empty">
+                            <span class="icon">&#128247;</span>
+                            <span class="txt">+ Foto 3</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hidden inputs for Camera and Gallery -->
+                <input type="file" id="hiddenCameraInput" accept="image/*" capture="environment" style="display:none;" onchange="handlePhotoSelected(event)">
+                <input type="file" id="hiddenGalleryInput" accept="image/*" style="display:none;" onchange="handlePhotoSelected(event)">
+
+                <!-- Quick Action Buttons for Photo -->
+                <div style="display:flex; gap:6px; margin-bottom:10px;">
+                    <button class="icon-btn" style="flex:1;" onclick="openCameraPicker()">
+                        &#128247; Ambil Foto Kamera
+                    </button>
+                    <button class="icon-btn" style="flex:1;" onclick="openGalleryPicker()">
+                        &#128444; Pilih dari Galeri
+                    </button>
+                </div>
+
+                <!-- Auto-Save to Phone Memory Checkbox -->
+                <label class="save-memory-option">
+                    <input type="checkbox" id="chkAutoSaveMemory" checked onchange="saveAutoSavePreference()">
+                    <span>💾 Otomatis simpan foto ke Galeri/Memori HP saat Simpan Paket</span>
+                </label>
+
+                <p style="font-size:10.5px; color:var(--text-gray);">
+                    Foto bersifat opsional. Data tetap dapat disimpan tanpa melampirkan foto. Foto yang diambil tersimpan aman secara offline di memori perangkat.
+                </p>
+            </div>
+
+            <!-- Step 4: Konfirmasi & Simpan Button -->
+            <button class="action-save-btn" id="btnSaveRecord" onclick="saveCurrentPackageRecord()">
+                <span>&#10003;</span>
+                <span>SIMPAN PAKET & SCAN BERIKUTNYA</span>
+            </button>
+        </div>
+
+        <!-- =================================================================== -->
+        <!-- TAB 2: RIWAYAT PAKET, FILTER, EDIT, DAN EXPORT EXCEL/ZIP -->
+        <!-- =================================================================== -->
+        <div id="sectionHistory" style="display:none;">
+            <div class="card">
+                <div class="card-title">
+                    <span>RIWAYAT PENGUKURAN PAKET</span>
+                    <span class="badge" id="historyCountBadge">0 Paket</span>
+                </div>
+
+                <!-- History Search & Export Tools -->
+                <div class="history-controls">
+                    <input type="text" id="searchAwbInput" class="search-box" placeholder="Cari nomor AWB..." oninput="filterHistoryList()">
+                    <button class="icon-btn" style="background:#1D6F42; color:white; border:none;" onclick="exportToExcel()">
+                        &#128190; Export Excel
+                    </button>
+                    <button class="icon-btn" onclick="exportToCsv()">
+                        &#128196; CSV
+                    </button>
+                    <button class="icon-btn" onclick="exportPhotosZip()">
+                        &#128444; Unduh Foto ZIP
+                    </button>
+                </div>
+
+                <!-- Card View for History (Ultra Responsive for Mobile) -->
+                <div class="history-cards-container" id="historyCardsContainer">
+                    <!-- Populated dynamically -->
+                </div>
+            </div>
+        </div>
+
+        <!-- =================================================================== -->
+        <!-- TAB 3: DASHBOARD RINGKAS & STATISTIK PRODUKTIVITAS -->
+        <!-- =================================================================== -->
+        <div id="sectionDash" style="display:none;">
+            <div class="dash-grid">
+                <div class="dash-card blue">
+                    <div style="font-size:10.5px; color:var(--text-gray); font-weight:800;">TOTAL AWB TERCATAT</div>
+                    <div class="dash-num" id="dashTotalAwb">0</div>
+                </div>
+                <div class="dash-card green">
+                    <div style="font-size:10.5px; color:var(--text-gray); font-weight:800;">TOTAL BERAT DIKENAKAN</div>
+                    <div class="dash-num" id="dashTotalCharged">0.0 kg</div>
+                </div>
+                <div class="dash-card orange">
+                    <div style="font-size:10.5px; color:var(--text-gray); font-weight:800;">TOTAL BERAT AKTUAL</div>
+                    <div class="dash-num" id="dashTotalActual">0.0 kg</div>
+                </div>
+                <div class="dash-card">
+                    <div style="font-size:10.5px; color:var(--text-gray); font-weight:800;">TOTAL FOTO BARANG</div>
+                    <div class="dash-num" id="dashTotalPhotos">0</div>
+                </div>
+            </div>
+
+            <!-- Backup & Restore Data Card -->
+            <div class="card">
+                <div class="card-title">
+                    <span>BACKUP & RESTORE DATA OFFLINE (JSON)</span>
+                </div>
+                <p style="font-size:11.5px; color:var(--text-gray); margin-bottom:12px;">
+                    Semua data tersimpan aman secara lokal di HP Anda (IndexedDB). Anda dapat mencadangkan seluruh data ke file JSON atau memulihkannya kapan saja tanpa internet.
+                </p>
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                    <button class="icon-btn" onclick="backupJsonData()">
+                        &#128190; Download Backup JSON
+                    </button>
+                    <button class="icon-btn" onclick="triggerRestoreJson()">
+                        &#128229; Restore dari JSON
+                    </button>
+                    <button class="icon-btn" style="color:var(--accent-red); border-color:var(--accent-red);" onclick="confirmClearAllData()">
+                        &#128465; Hapus Seluruh Data
+                    </button>
+                    <input type="file" id="restoreFileInput" accept=".json" style="display:none;" onchange="handleRestoreFile(event)">
+                </div>
+            </div>
+        </div>
+
+        
+    </div>
+    <!-- /container -->
+
+    <!-- Toast Notification Popup -->
+    <div class="toast-notif" id="toastNotif">Pesan notifikasi</div>
+
+    <!-- Modal Detail / Foto Viewer (Direct Child of Body) -->
+    <div class="modal-overlay" id="detailModal" onclick="handleDetailOverlayClick(event)">
+        <div class="modal-box" id="detailModalBox" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <h2>📦 DETAIL PENGUKURAN PAKET</h2>
+                <button class="icon-btn" onclick="closeDetailModal()" style="padding:6px 12px; font-weight:bold;">&#10006; Tutup</button>
+            </div>
+            <div id="modalContent"></div>
+            <div class="modal-footer" id="modalFooterActions"></div>
+        </div>
+    </div>
+
+    <!-- Modal Edit Paket & Update Foto (Direct Child of Body) -->
+    <div class="modal-overlay" id="editModal" onclick="if(event.target.id==='editModal')closeEditModal()">
+        <div class="modal-box" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <h2>✏️ EDIT PAKET & UPDATE FOTO</h2>
+                <button class="icon-btn" onclick="closeEditModal()" style="padding:6px 12px; font-weight:bold;">&#10006; Batal</button>
+            </div>
+            <input type="hidden" id="editPkgId">
+
+            <div style="margin-bottom:10px;">
+                <label style="font-size:11px; font-weight:bold; color:var(--text-gray); display:block; margin-bottom:3px;">Nomor AWB</label>
+                <input type="text" id="editAwb" class="text-input" style="width:100%;">
+            </div>
+
+            <div class="dim-grid" style="margin-bottom:10px;">
+                <div class="dim-box">
+                    <label>Panjang</label>
+                    <input type="number" id="editLength" step="any" oninput="calcEditModal()">
+                </div>
+                <div class="dim-box">
+                    <label>Lebar</label>
+                    <input type="number" id="editWidth" step="any" oninput="calcEditModal()">
+                </div>
+                <div class="dim-box">
+                    <label>Tinggi</label>
+                    <input type="number" id="editHeight" step="any" oninput="calcEditModal()">
+                </div>
+            </div>
+
+            <div class="weight-row" style="margin-bottom:12px;">
+                <div class="input-labeled-box">
+                    <label>Berat Aktual (kg)</label>
+                    <div class="input-with-unit">
+                        <input type="number" id="editActualWeight" step="any" oninput="calcEditModal()">
+                        <span>KG</span>
+                    </div>
+                </div>
+                <div class="input-labeled-box">
+                    <label>Pembagi</label>
+                    <div class="input-with-unit">
+                        <input type="number" id="editDivisor" step="any" oninput="calcEditModal()">
+                    </div>
+                </div>
+            </div>
+
+            <div class="results-card" style="padding:10px; margin-bottom:12px;">
+                <div class="results-grid">
+                    <div class="res-item">
+                        <div class="res-lbl">Volume</div>
+                        <div class="res-val" id="editResVol" style="font-size:13px;">0 cm³</div>
+                    </div>
+                    <div class="res-item">
+                        <div class="res-lbl">Volumetrik</div>
+                        <div class="res-val" id="editResVolWeight" style="font-size:13px;">0 kg</div>
+                    </div>
+                    <div class="res-item highlight">
+                        <div class="res-lbl">Dikenakan</div>
+                        <div class="res-val" id="editResCharged" style="font-size:15px;">0 kg</div>
+                    </div>
+                </div>
+            </div>
+
+            <div style="font-size:11.5px; font-weight:800; color:var(--text-main); margin-bottom:6px;">
+                UPDATE FOTO FISIK BARANG (Maks 3):
+            </div>
+            <div class="photo-picker-row" id="editPhotoRow">
+                <!-- Populated dynamically -->
+            </div>
+
+            <div style="display:flex; gap:6px; margin-bottom:14px;">
+                <button class="icon-btn" style="flex:1;" onclick="triggerEditPhotoAdd('camera')">
+                    &#128247; Tambah Kamera
+                </button>
+                <button class="icon-btn" style="flex:1;" onclick="triggerEditPhotoAdd('gallery')">
+                    &#128444; Tambah Galeri
+                </button>
+            </div>
+
+            <button class="action-save-btn" onclick="saveEditedPackage()">
+                <span>&#10003; SIMPAN PEMBARUAN PAKET</span>
+            </button>
+        </div>
+    </div>
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // =====================================================================
+        // 1. INDEXEDDB LOCAL STORAGE MANAGER
+        // =====================================================================
+        const DB_NAME = 'FL_WORKMATE_DB';
+        const DB_VERSION = 1;
+        const STORE_NAME = 'packages';
+        let db = null;
+
+        function initIndexedDB() {
+            return new Promise((resolve, reject) => {
+                const request = indexedDB.open(DB_NAME, DB_VERSION);
+                request.onupgradeneeded = (e) => {
+                    const database = e.target.result;
+                    if (!database.objectStoreNames.contains(STORE_NAME)) {
+                        const store = database.createObjectStore(STORE_NAME, { keyPath: 'id', autoIncrement: true });
+                        store.createIndex('awb', 'awb', { unique: false });
+                        store.createIndex('createdAt', 'createdAt', { unique: false });
+                    }
+                };
+                request.onsuccess = (e) => {
+                    db = e.target.result;
+                    resolve(db);
+                    loadAllRecords();
+                };
+                request.onerror = (e) => {
+                    console.error('IndexedDB error:', e);
+                    reject(e);
+                };
+            });
+        }
+
+        function dbSavePackage(pkg) {
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction([STORE_NAME], 'readwrite');
+                const store = tx.objectStore(STORE_NAME);
+                const req = store.add(pkg);
+                req.onsuccess = () => resolve(req.result);
+                req.onerror = () => reject(req.error);
+            });
+        }
+
+        function dbUpdatePackage(pkg) {
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction([STORE_NAME], 'readwrite');
+                const store = tx.objectStore(STORE_NAME);
+                const req = store.put(pkg);
+                req.onsuccess = () => resolve(req.result);
+                req.onerror = () => reject(req.error);
+            });
+        }
+
+        function dbGetAllPackages() {
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction([STORE_NAME], 'readonly');
+                const store = tx.objectStore(STORE_NAME);
+                const req = store.getAll();
+                req.onsuccess = () => resolve(req.result || []);
+                req.onerror = () => reject(req.error);
+            });
+        }
+
+        function dbDeletePackage(id) {
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction([STORE_NAME], 'readwrite');
+                const store = tx.objectStore(STORE_NAME);
+                const req = store.delete(id);
+                req.onsuccess = () => resolve();
+                req.onerror = () => reject(req.error);
+            });
+        }
+
+        function dbClearAllPackages() {
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction([STORE_NAME], 'readwrite');
+                const store = tx.objectStore(STORE_NAME);
+                const req = store.clear();
+                req.onsuccess = () => resolve();
+                req.onerror = () => reject(req.error);
+            });
+        }
+
+        // State Global
+        let allPackagesList = [];
+        let currentPhotos = [null, null, null];
+        let editModalPhotos = [];
+        let targetSlotIndex = 0;
+        let isEditTarget = false;
+        let isChainedMode = false;
+        let lastInputMethod = 'manual';
+
+        // Load Preferences
+        if (localStorage.getItem('fl_auto_save_memory') === 'false') {
+            document.getElementById('chkAutoSaveMemory').checked = false;
+        }
+
+        function saveAutoSavePreference() {
+            const chk = document.getElementById('chkAutoSaveMemory').checked;
+            localStorage.setItem('fl_auto_save_memory', chk ? 'true' : 'false');
+        }
+
+        // =====================================================================
+        // 2. SAVING PHOTOS DIRECTLY TO PHONE MEMORY / GALLERY
+        // =====================================================================
+        /**
+         * Simpan foto ke memori telepon:
+         * 1. Jika di Android App WebView, panggil AndroidBridge native interface untuk simpan ke Pictures/FL_WORKMATE.
+         * 2. Jika di Web Browser (Chrome/Firefox HP/Desktop), unduh file JPG via blob download.
+         */
+        function savePhotoToPhoneMemory(dataUrl, fileName) {
+            if (!dataUrl) return false;
+            fileName = fileName || `FL_${Date.now()}.jpg`;
+
+            // Android Native Bridge Check
+            if (window.AndroidBridge && typeof window.AndroidBridge.saveImageToGallery === 'function') {
+                try {
+                    const ok = window.AndroidBridge.saveImageToGallery(dataUrl, fileName);
+                    if (ok) return true;
+                } catch(err) {
+                    console.warn('AndroidBridge error, fallback to browser download:', err);
+                }
+            }
+
+            // Web Browser Fallback (Blob anchor download)
+            try {
+                const parts = dataUrl.split(',');
+                const mime = parts[0].split(':')[1].split(';')[0];
+                const binary = atob(parts[1]);
+                const array = [];
+                for (let i = 0; i < binary.length; i++) {
+                    array.push(binary.charCodeAt(i));
+                }
+                const blob = new Blob([new Uint8Array(array)], { type: mime });
+                const blobUrl = URL.createObjectURL(blob);
+                const link = document.createElement('a');
+                link.href = blobUrl;
+                link.download = fileName;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                setTimeout(() => URL.revokeObjectURL(blobUrl), 1000);
+                showToast(`Foto tersimpan ke Memori HP: ${fileName}`);
+                return true;
+            } catch(e) {
+                console.error('Failed to save to device:', e);
+                showToast('Gagal mengunduh foto: ' + e.message);
+                return false;
+            }
+        }
+
+        function saveAllPhotosForAwb(pkg) {
+            if (!pkg.photos || pkg.photos.length === 0) {
+                showToast('Tidak ada foto untuk diunduh.');
+                return;
+            }
+            pkg.photos.forEach((photoData, idx) => {
+                const filename = `${pkg.awb}_foto_${idx + 1}.jpg`;
+                savePhotoToPhoneMemory(photoData, filename);
+            });
+            showToast(`Menyimpan ${pkg.photos.length} foto AWB ${pkg.awb} ke Memori HP...`);
+        }
+
+        // =====================================================================
+        // 3. NAV TABS SWITCHER
+        // =====================================================================
+        function switchNavTab(tab) {
+            document.getElementById('sectionScan').style.display = tab === 'scan' ? 'block' : 'none';
+            document.getElementById('sectionHistory').style.display = tab === 'history' ? 'block' : 'none';
+            document.getElementById('sectionDash').style.display = tab === 'dash' ? 'block' : 'none';
+
+            document.getElementById('tabNavScan').classList.toggle('active', tab === 'scan');
+            document.getElementById('tabNavHistory').classList.toggle('active', tab === 'history');
+            document.getElementById('tabNavDash').classList.toggle('active', tab === 'dash');
+
+            if (tab === 'history' || tab === 'dash') {
+                stopCameraScanner();
+                stopVoiceRecognition();
+                loadAllRecords();
+            }
+        }
+
+        // =====================================================================
+        // 4. BARCODE CAMERA SCANNER
+        // =====================================================================
+        let codeReader = null;
+        let isScannerRunning = false;
+        let mediaStream = null;
+
+        async function toggleCameraScanner() {
+            if (isScannerRunning) {
+                stopCameraScanner();
+            } else {
+                startCameraScanner();
+            }
+        }
+
+        async function startCameraScanner() {
+            const viewport = document.getElementById('scannerViewport');
+            const video = document.getElementById('scannerVideo');
+            viewport.style.display = 'block';
+            document.getElementById('scanBtnText').innerText = 'Stop';
+
+            isScannerRunning = true;
+
+            // ZXing Barcode Reader
+            try {
+                if (window.ZXing) {
+                    codeReader = new ZXing.BrowserMultiFormatReader();
+                    const videoInputDevices = await codeReader.listVideoInputDevices();
+                    let selectedDeviceId = videoInputDevices[0]?.deviceId;
+                    for (const device of videoInputDevices) {
+                        const lbl = device.label.toLowerCase();
+                        if (lbl.includes('back') || lbl.includes('belakang') || lbl.includes('environment')) {
+                            selectedDeviceId = device.deviceId;
+                            break;
+                        }
+                    }
+
+                    codeReader.decodeFromVideoDevice(selectedDeviceId, 'scannerVideo', (result, err) => {
+                        if (result) {
+                            handleAwbScanned(result.getText());
+                        }
+                    });
+                    return;
+                }
+            } catch(e) {
+                console.warn('ZXing init error, fallback to HTML5 BarcodeDetector:', e);
+            }
+
+            // Fallback: BarcodeDetector API
+            try {
+                mediaStream = await navigator.mediaDevices.getUserMedia({
+                    video: { facingMode: { ideal: "environment" } },
+                    audio: false
+                });
+                video.srcObject = mediaStream;
+                await video.play();
+
+                if ('BarcodeDetector' in window) {
+                    const detector = new BarcodeDetector({ formats: ['code_128', 'code_39', 'qr_code', 'ean_13'] });
+                    const detectLoop = async () => {
+                        if (!isScannerRunning) return;
+                        try {
+                            const barcodes = await detector.detect(video);
+                            if (barcodes.length > 0) {
+                                handleAwbScanned(barcodes[0].rawValue);
+                                return;
+                            }
+                        } catch(err) {}
+                        requestAnimationFrame(detectLoop);
+                    };
+                    requestAnimationFrame(detectLoop);
+                }
+            } catch(err) {
+                showToast('Izin kamera ditolak atau kamera tidak tersedia.');
+                stopCameraScanner();
+            }
+        }
+
+        function stopCameraScanner() {
+            isScannerRunning = false;
+            document.getElementById('scannerViewport').style.display = 'none';
+            document.getElementById('scanBtnText').innerText = 'Kamera';
+
+            if (codeReader) {
+                try { codeReader.reset(); } catch(e) {}
+                codeReader = null;
+            }
+            if (mediaStream) {
+                mediaStream.getTracks().forEach(track => track.stop());
+                mediaStream = null;
+            }
+        }
+
+        function handleAwbScanned(scannedCode) {
+            if (!scannedCode) return;
+            const cleanAwb = scannedCode.trim();
+            document.getElementById('inputAwb').value = cleanAwb;
+            stopCameraScanner();
+            playBeepSound();
+            showToast('AWB Berhasil Dipindai: ' + cleanAwb);
+            checkAwbDuplicate(cleanAwb);
+            document.getElementById('dimLength').focus();
+        }
+
+        function clearAwbInput() {
+            document.getElementById('inputAwb').value = '';
+            document.getElementById('duplicateWarning').style.display = 'none';
+        }
+
+        document.getElementById('inputAwb').addEventListener('input', (e) => {
+            checkAwbDuplicate(e.target.value.trim());
+        });
+
+        function checkAwbDuplicate(awb) {
+            const warningEl = document.getElementById('duplicateWarning');
+            if (!awb) {
+                warningEl.style.display = 'none';
+                return false;
+            }
+            const exists = allPackagesList.some(p => p.awb.toLowerCase() === awb.toLowerCase());
+            warningEl.style.display = exists ? 'block' : 'none';
+            return exists;
+        }
+
+        function playBeepSound() {
+            try {
+                const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.value = 1200;
+                gain.gain.value = 0.2;
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start();
+                osc.stop(ctx.currentTime + 0.12);
+            } catch(e) {}
+        }
+
+        // =====================================================================
+        // 5. VOICE DIMENSION INPUT
+        // =====================================================================
+        let speechRecognition = null;
+        let isRecordingVoice = false;
+
+        function initSpeechRecognition() {
+            const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+            if (!SpeechRec) return null;
+            const rec = new SpeechRec();
+            rec.lang = 'id-ID';
+            rec.continuous = isChainedMode;
+            rec.interimResults = false;
+            rec.maxAlternatives = 1;
+
+            rec.onstart = () => {
+                isRecordingVoice = true;
+                document.getElementById('btnMic').classList.add('recording');
+                document.getElementById('micStatusText').innerText = 'Mendengarkan Suara...';
+                document.getElementById('micHelpText').innerText = 'Silakan sebutkan tiga angka, misal: "50 70 80"';
+            };
+
+            rec.onresult = (event) => {
+                const transcript = event.results[event.results.length - 1][0].transcript;
+                document.getElementById('transcriptBox').innerText = `"${transcript}"`;
+                processVoiceText(transcript);
+            };
+
+            rec.onerror = (event) => {
+                if (event.error !== 'no-speech') {
+                    showToast('Pengenalan suara: ' + event.error);
+                }
+                stopVoiceRecognition();
+            };
+
+            rec.onend = () => {
+                if (isChainedMode && isRecordingVoice) {
+                    try { speechRecognition.start(); } catch(e) {}
+                } else {
+                    stopVoiceRecognition();
+                }
+            };
+
+            return rec;
+        }
+
+        function toggleVoiceInput() {
+            if (isRecordingVoice) {
+                stopVoiceRecognition();
+            } else {
+                startVoiceRecognition();
+            }
+        }
+
+        function startVoiceRecognition() {
+            const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+            if (!SpeechRec) {
+                showToast('Browser belum mendukung Web Speech API. Silakan input manual.');
+                return;
+            }
+            speechRecognition = initSpeechRecognition();
+            try {
+                speechRecognition.start();
+            } catch(e) {
+                console.warn(e);
+            }
+        }
+
+        function stopVoiceRecognition() {
+            isRecordingVoice = false;
+            document.getElementById('btnMic').classList.remove('recording');
+            document.getElementById('micStatusText').innerText = 'Tekan Mic & Ucapkan Angka';
+            document.getElementById('micHelpText').innerText = 'Contoh: "50 70 80" atau "50 70 80 berat 8 kilo"';
+            if (speechRecognition) {
+                try { speechRecognition.stop(); } catch(e) {}
+                speechRecognition = null;
+            }
+        }
+
+        function toggleChainedVoiceMode() {
+            isChainedMode = !isChainedMode;
+            document.getElementById('chainedStatus').innerText = isChainedMode ? 'AKTIF' : 'Nonaktif';
+            document.getElementById('chainedStatus').style.color = isChainedMode ? 'var(--accent-green)' : 'var(--text-gray)';
+            document.getElementById('modeChainedLabel').innerText = isChainedMode ? 'Voice: Berantai' : 'Voice: Normal';
+
+            if (isRecordingVoice) {
+                stopVoiceRecognition();
+                startVoiceRecognition();
+            }
+        }
+
+        function processVoiceText(text) {
+            lastInputMethod = 'voice';
+            const cleanText = text.toLowerCase()
+                .replace(/koma/g, '.')
+                .replace(/kali|x|by/g, ' ')
+                .replace(/sentimeter|senti|cm/g, ' ')
+                .replace(/kilogram|kilo|kg/g, ' kg ');
+
+            let actualWeightDetected = null;
+            const weightMatch = cleanText.match(/(?:berat|bobot)\s*(\d+(?:\.\d+)?)/);
+            if (weightMatch) {
+                actualWeightDetected = parseFloat(weightMatch[1]);
+            }
+
+            const numbers = cleanText.match(/\d+(?:\.\d+)?/g);
+            if (!numbers || numbers.length === 0) {
+                showToast('Tidak ada angka terdeteksi. Silakan ulangi.');
+                return;
+            }
+
+            let dimNumbers = numbers.map(Number);
+            if (weightMatch && actualWeightDetected !== null) {
+                const idx = dimNumbers.indexOf(actualWeightDetected);
+                if (idx !== -1) {
+                    dimNumbers.splice(idx, 1);
+                }
+            }
+
+            if (dimNumbers.length < 3) {
+                showToast(`Terdeteksi ${dimNumbers.length} angka. Perlu 3 angka (P, L, T). Ulangi.`);
+                return;
+            }
+
+            const length = dimNumbers[0];
+            const width = dimNumbers[1];
+            const height = dimNumbers[2];
+
+            document.getElementById('dimLength').value = length;
+            document.getElementById('dimWidth').value = width;
+            document.getElementById('dimHeight').value = height;
+
+            if (actualWeightDetected !== null) {
+                document.getElementById('inputActualWeight').value = actualWeightDetected;
+            }
+
+            calculateVolumes();
+            playBeepSound();
+            showToast(`Dimensi: ${length} × ${width} × ${height} cm${actualWeightDetected ? ' • Berat: ' + actualWeightDetected + ' kg' : ''}`);
+        }
+
+        function clearDimensionInputs() {
+            document.getElementById('dimLength').value = '';
+            document.getElementById('dimWidth').value = '';
+            document.getElementById('dimHeight').value = '';
+            document.getElementById('inputActualWeight').value = '';
+            document.getElementById('transcriptBox').innerHTML = '<span style="color:var(--text-gray); font-weight:normal;">Menunggu input suara...</span>';
+            calculateVolumes();
+        }
+
+        function stepDim(inputId, delta) {
+            const el = document.getElementById(inputId);
+            let val = (parseFloat(el.value) || 0) + delta;
+            if (val < 0) val = 0;
+            el.value = val;
+            calculateVolumes();
+        }
+
+        function setDivisorPreset(val) {
+            document.getElementById('inputDivisor').value = val;
+            document.querySelectorAll('.preset-btn').forEach(btn => btn.classList.remove('active'));
+            if (document.getElementById(`preset${val}`)) {
+                document.getElementById(`preset${val}`).classList.add('active');
+            }
+            calculateVolumes();
+        }
+
+        // =====================================================================
+        // 6. KALKULATOR VOLUME & BERAT VOLUMETRIK
+        // =====================================================================
+        function calculateVolumes() {
+            const l = parseFloat(document.getElementById('dimLength').value) || 0;
+            const w = parseFloat(document.getElementById('dimWidth').value) || 0;
+            const h = parseFloat(document.getElementById('dimHeight').value) || 0;
+            const actualWeight = parseFloat(document.getElementById('inputActualWeight').value) || 0;
+            const divisor = parseFloat(document.getElementById('inputDivisor').value) || 6000;
+
+            const volumeCm3 = Math.round(l * w * h);
+            const volumeM3 = (volumeCm3 / 1000000).toFixed(4);
+            const volumetricWeight = (volumeCm3 / divisor);
+            const chargedWeight = Math.max(actualWeight, volumetricWeight);
+
+            document.getElementById('resVolume').innerText = volumeCm3.toLocaleString('id-ID') + ' cm³';
+            document.getElementById('resVolumeM3').innerText = volumeM3 + ' m³';
+            document.getElementById('resVolWeight').innerText = volumetricWeight.toFixed(2) + ' kg';
+            document.getElementById('resChargedWeight').innerText = chargedWeight.toFixed(2) + ' kg';
+
+            return {
+                length: l,
+                width: w,
+                height: h,
+                actualWeight: actualWeight,
+                divisor: divisor,
+                volumeCm3: volumeCm3,
+                volumeM3: parseFloat(volumeM3),
+                volumetricWeight: parseFloat(volumetricWeight.toFixed(2)),
+                chargedWeight: parseFloat(chargedWeight.toFixed(2))
+            };
+        }
+
+        // =====================================================================
+        // 7. FOTO MANAGEMENT (AMBIL, GANTI, HAPUS, SIMPAN KE MEMORI HP)
+        // =====================================================================
+        // Callback penerima hasil foto dari native camera Android
+        window.handleNativePhotoResult = function(slotIndex, dataUrl) {
+            if (typeof slotIndex !== 'number' || slotIndex < 0 || slotIndex > 2) {
+                const emptyIdx = currentPhotos.findIndex(p => !p);
+                slotIndex = emptyIdx !== -1 ? emptyIdx : 0;
+            }
+            currentPhotos[slotIndex] = dataUrl;
+            renderPhotoSlots();
+            playBeepSound();
+            showToast(`Foto fisik barang (Foto ${slotIndex + 1}) berhasil diambil dari kamera!`);
+        };
+
+        window.handleNativeEditPhotoResult = function(slotIndex, dataUrl) {
+            if (typeof slotIndex !== 'number') slotIndex = editModalPhotos.length;
+            if (slotIndex < editModalPhotos.length) {
+                editModalPhotos[slotIndex] = dataUrl;
+            } else {
+                editModalPhotos.push(dataUrl);
+            }
+            renderEditPhotoSlots();
+            playBeepSound();
+            showToast('Foto fisik barang berhasil diambil dari kamera!');
+        };
+
+        function triggerPhotoPick(slotIndex) {
+            targetSlotIndex = slotIndex;
+            isEditTarget = false;
+            // Jika slot sudah ada gambar, beri konfirmasi ganti
+            if (currentPhotos[slotIndex]) {
+                const action = confirm('Slot ini sudah berisi foto.\n\nKlik OK untuk GANTI FOTO dengan kamera, atau CANCEL untuk batal.');
+                if (!action) return;
+            }
+            openCameraPicker(slotIndex, false);
+        }
+
+        function openCameraPicker(slotIndex, isEdit) {
+            if (typeof slotIndex === 'number') targetSlotIndex = slotIndex;
+            if (typeof isEdit === 'boolean') isEditTarget = isEdit;
+
+            // Jika berjalan di Android APK (ada AndroidBridge), buka kamera HP native langsung!
+            if (window.AndroidBridge && typeof window.AndroidBridge.openNativeCamera === 'function') {
+                window.AndroidBridge.openNativeCamera(targetSlotIndex, !!isEditTarget);
+                return;
+            }
+
+            // Fallback web browser
+            document.getElementById('hiddenCameraInput').click();
+        }
+
+        function openGalleryPicker(slotIndex, isEdit) {
+            if (typeof slotIndex === 'number') targetSlotIndex = slotIndex;
+            if (typeof isEdit === 'boolean') isEditTarget = isEdit;
+            document.getElementById('hiddenGalleryInput').click();
+        }
+
+        function handlePhotoSelected(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            // Kompres foto (max 1024px)
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                const img = new Image();
+                img.onload = () => {
+                    const maxDim = 1024;
+                    let width = img.width;
+                    let height = img.height;
+                    if (width > maxDim || height > maxDim) {
+                        if (width > height) {
+                            height = Math.round((height * maxDim) / width);
+                            width = maxDim;
+                        } else {
+                            width = Math.round((width * maxDim) / height);
+                            height = maxDim;
+                        }
+                    }
+
+                    const canvas = document.createElement('canvas');
+                    canvas.width = width;
+                    canvas.height = height;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, width, height);
+
+                    const compressedBase64 = canvas.toDataURL('image/jpeg', 0.85);
+
+                    if (isEditTarget) {
+                        if (targetSlotIndex < editModalPhotos.length) {
+                            editModalPhotos[targetSlotIndex] = compressedBase64;
+                        } else {
+                            editModalPhotos.push(compressedBase64);
+                        }
+                        renderEditPhotoSlots();
+                        showToast('Foto diperbarui di edit modal!');
+                    } else {
+                        currentPhotos[targetSlotIndex] = compressedBase64;
+                        renderPhotoSlots();
+                        showToast(`Foto ${targetSlotIndex + 1} berhasil ditambahkan!`);
+                    }
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+            event.target.value = '';
+        }
+
+        function removePhoto(slotIndex, event) {
+            if (event) event.stopPropagation();
+            currentPhotos[slotIndex] = null;
+            renderPhotoSlots();
+            showToast(`Foto ${slotIndex + 1} dihapus.`);
+        }
+
+        function saveSlotPhotoToMemory(slotIndex, event) {
+            if (event) event.stopPropagation();
+            const photoData = currentPhotos[slotIndex];
+            if (!photoData) return;
+            const awb = document.getElementById('inputAwb').value.trim() || 'PAKET';
+            const filename = `${awb}_foto_${slotIndex + 1}.jpg`;
+            savePhotoToPhoneMemory(photoData, filename);
+        }
+
+        function renderPhotoSlots() {
+            let count = 0;
+            for (let i = 0; i < 3; i++) {
+                const slot = document.getElementById(`photoSlot${i}`);
+                if (currentPhotos[i]) {
+                    count++;
+                    slot.innerHTML = `
+                        <img src="${currentPhotos[i]}" alt="Foto ${i+1}" />
+                        <div class="photo-overlay-actions">
+                            <button class="photo-action-btn" title="Ganti Foto" onclick="changeSlotPhoto(${i}, event)">&#128257; Ganti</button>
+                            <button class="photo-action-btn save" title="Simpan ke HP" onclick="saveSlotPhotoToMemory(${i}, event)">💾 Simpan</button>
+                            <button class="photo-action-btn del" title="Hapus" onclick="removePhoto(${i}, event)">&#10006;</button>
+                        </div>
+                    `;
+                } else {
+                    slot.innerHTML = `
+                        <div class="photo-slot-empty">
+                            <span class="icon">&#128247;</span>
+                            <span class="txt">+ Foto ${i+1}</span>
+                        </div>
+                    `;
+                }
+            }
+            document.getElementById('photoCountLabel').innerText = `${count} / 3 Foto`;
+        }
+
+        function changeSlotPhoto(slotIndex, event) {
+            if (event) event.stopPropagation();
+            targetSlotIndex = slotIndex;
+            isEditTarget = false;
+            openCameraPicker(slotIndex, false);
+        }
+
+        // =====================================================================
+        // 8. KONFIRMASI & SIMPAN DATA PAKET
+        // =====================================================================
+        async function saveCurrentPackageRecord() {
+            const awbInput = document.getElementById('inputAwb');
+            const awb = awbInput.value.trim().toUpperCase();
+
+            if (!awb) {
+                showToast('Nomor AWB wajib diisi atau discan terlebih dahulu!');
+                awbInput.focus();
+                return;
+            }
+
+            const calc = calculateVolumes();
+            if (calc.length <= 0 || calc.width <= 0 || calc.height <= 0) {
+                showToast('Dimensi Panjang, Lebar, dan Tinggi harus lebih dari 0!');
+                return;
+            }
+
+            const isDup = checkAwbDuplicate(awb);
+            if (isDup) {
+                const confirmDup = confirm(`Nomor AWB "${awb}" sudah pernah tercatat sebelumnya. Tetap simpan sebagai entri baru?`);
+                if (!confirmDup) return;
+            }
+
+            const activePhotos = currentPhotos.filter(p => p !== null);
+
+            // Cek apakah toggle auto-save ke memori HP aktif
+            const autoSaveMemory = document.getElementById('chkAutoSaveMemory').checked;
+            if (autoSaveMemory && activePhotos.length > 0) {
+                activePhotos.forEach((photoData, idx) => {
+                    const filename = `${awb}_foto_${idx + 1}.jpg`;
+                    savePhotoToPhoneMemory(photoData, filename);
+                });
+            }
+
+            const record = {
+                awb: awb,
+                length: calc.length,
+                width: calc.width,
+                height: calc.height,
+                actualWeight: calc.actualWeight,
+                divisor: calc.divisor,
+                volumeCm3: calc.volumeCm3,
+                volumeM3: calc.volumeM3,
+                volumetricWeight: calc.volumetricWeight,
+                chargedWeight: calc.chargedWeight,
+                photos: activePhotos,
+                inputMethod: lastInputMethod,
+                createdAt: new Date().toISOString()
+            };
+
+            try {
+                await dbSavePackage(record);
+                playBeepSound();
+                showToast(`Data AWB ${awb} berhasil disimpan!`);
+
+                resetFormForNextPackage();
+                await loadAllRecords();
+            } catch(e) {
+                showToast('Gagal menyimpan: ' + e.message);
+            }
+        }
+
+        function resetFormForNextPackage() {
+            document.getElementById('inputAwb').value = '';
+            document.getElementById('inputAwb').focus();
+            document.getElementById('duplicateWarning').style.display = 'none';
+            clearDimensionInputs();
+            currentPhotos = [null, null, null];
+            renderPhotoSlots();
+            lastInputMethod = 'manual';
+            stopCameraScanner();
+        }
+
+        // =====================================================================
+        // 9. RIWAYAT PAKET & EDIT / UPDATE FOTO
+        // =====================================================================
+        async function loadAllRecords() {
+            try {
+                allPackagesList = await dbGetAllPackages();
+                allPackagesList.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+
+                document.getElementById('totalHeaderCount').innerText = allPackagesList.length;
+                document.getElementById('historyCountBadge').innerText = `${allPackagesList.length} Paket`;
+
+                renderHistoryCards(allPackagesList);
+                updateDashboardStats(allPackagesList);
+            } catch(e) {
+                console.error(e);
+            }
+        }
+
+        function renderHistoryCards(records) {
+            const container = document.getElementById('historyCardsContainer');
+            if (records.length === 0) {
+                container.innerHTML = `
+                    <div style="text-align:center; padding:36px 14px; color:var(--text-gray); background:var(--navy-card); border-radius:14px; border:1px dashed var(--navy-border);">
+                        <div style="font-size:32px; margin-bottom:8px;">&#128230;</div>
+                        <div style="font-weight:bold; margin-bottom:4px;">Belum ada catatan paket.</div>
+                        <div style="font-size:11.5px;">Mulai scan barcode di tab "Scan & Ukur".</div>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = records.map((r, i) => {
+                const photosHtml = (r.photos && r.photos.length > 0)
+                    ? `<div class="pkg-photos-strip">
+                        ${r.photos.map((p, pIdx) => `
+                            <img src="${p}" class="pkg-thumb" onclick="viewDetailModal(${r.id})" title="Klik untuk lihat foto" />
+                        `).join('')}
+                       </div>`
+                    : '';
+
+                const timeStr = new Date(r.createdAt).toLocaleString('id-ID', {
+                    day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'
+                });
+
+                return `
+                    <div class="package-card">
+                        <div class="pkg-header">
+                            <div>
+                                <span style="font-size:10px; color:var(--text-gray); margin-right:4px;">#${i + 1}</span>
+                                <span class="pkg-awb">${escapeHtml(r.awb)}</span>
+                            </div>
+                            <span class="pkg-time">${timeStr}</span>
+                        </div>
+
+                        <div class="pkg-body">
+                            <div class="pkg-stat-item">
+                                <div class="lbl">DIMENSI (P × L × T)</div>
+                                <div class="val">${r.length} × ${r.width} × ${r.height} cm</div>
+                            </div>
+                            <div class="pkg-stat-item">
+                                <div class="lbl">VOLUME KUBIKASI</div>
+                                <div class="val">${r.volumeCm3.toLocaleString('id-ID')} cm³</div>
+                            </div>
+                            <div class="pkg-stat-item">
+                                <div class="lbl">BERAT AKTUAL / VOL</div>
+                                <div class="val">${r.actualWeight} kg / ${r.volumetricWeight} kg</div>
+                            </div>
+                            <div class="pkg-stat-item charged">
+                                <div class="lbl">&#9878; BERAT DIKENAKAN</div>
+                                <div class="val">${r.chargedWeight} kg</div>
+                            </div>
+                        </div>
+
+                        ${photosHtml}
+
+                        <div class="pkg-actions">
+                            <button class="btn-card-action" onclick="viewDetailModal(${r.id})">
+                                &#128065; Detail
+                            </button>
+                            <button class="btn-card-action edit" onclick="openEditModal(${r.id})">
+                                &#9998; Edit & Foto
+                            </button>
+                            ${(r.photos && r.photos.length > 0) ? `
+                                <button class="btn-card-action save-mem" onclick="saveAllPhotosByRecordId(${r.id})">
+                                    💾 Simpan Foto
+                                </button>
+                            ` : ''}
+                            <button class="btn-card-action del" onclick="confirmDeleteRecord(${r.id})">
+                                &#128465;
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function filterHistoryList() {
+            const query = document.getElementById('searchAwbInput').value.trim().toLowerCase();
+            if (!query) {
+                renderHistoryCards(allPackagesList);
+            } else {
+                const filtered = allPackagesList.filter(p => p.awb.toLowerCase().includes(query));
+                renderHistoryCards(filtered);
+            }
+        }
+
+        function saveAllPhotosByRecordId(id) {
+            const pkg = allPackagesList.find(p => p.id === id);
+            if (pkg) saveAllPhotosForAwb(pkg);
+        }
+
+        async function confirmDeleteRecord(id) {
+            const ok = confirm('Yakin ingin menghapus catatan paket ini?');
+            if (ok) {
+                await dbDeletePackage(id);
+                showToast('Catatan berhasil dihapus.');
+                loadAllRecords();
+            }
+        }
+
+        // =====================================================================
+        // 10. DETAIL MODAL & FULL PHOTO VIEWER (DESAIN BERSIH & JELAS)
+        // =====================================================================
+        window.saveDetailPhotoByIndex = function(pkgId, photoIndex) {
+            const pkg = allPackagesList.find(p => String(p.id) === String(pkgId));
+            if (pkg && pkg.photos && pkg.photos[photoIndex]) {
+                const filename = `${pkg.awb || 'workmate'}_foto_${photoIndex + 1}.jpg`;
+                savePhotoToPhoneMemory(pkg.photos[photoIndex], filename);
+            }
+        };
+
+        window.viewDetailFullPhotoByIndex = function(pkgId, photoIndex) {
+            const pkg = allPackagesList.find(p => String(p.id) === String(pkgId));
+            if (pkg && pkg.photos && pkg.photos[photoIndex]) {
+                const w = window.open();
+                if (w) {
+                    w.document.write(`<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Foto ${pkg.awb || ''}</title></head><body style="margin:0;background:#070D1B;display:flex;align-items:center;justify-content:center;height:100vh;"><img src="${pkg.photos[photoIndex]}" style="max-width:100%;max-height:100%;object-fit:contain;" /></body></html>`);
+                }
+            }
+        };
+
+        window.saveEditPhotoByIndex = function(index) {
+            if (editModalPhotos && editModalPhotos[index]) {
+                savePhotoToPhoneMemory(editModalPhotos[index], `edit_foto_${index + 1}.jpg`);
+            }
+        };
+
+        function viewDetailModal(id) {
+            const pkg = allPackagesList.find(p => String(p.id) === String(id));
+            if (!pkg) {
+                showToast('Data paket tidak ditemukan.');
+                return;
+            }
+
+            // Safe parsing of all numbers & fields
+            const awb = escapeHtml(pkg.awb || 'NO-AWB');
+            const p = parseFloat(pkg.length) || 0;
+            const l = parseFloat(pkg.width) || 0;
+            const t = parseFloat(pkg.height) || 0;
+            const actWeight = parseFloat(pkg.actualWeight) || 0;
+            const divisor = parseFloat(pkg.divisor) || 6000;
+            const volCm3 = Math.round(parseFloat(pkg.volumeCm3) || (p * l * t));
+            const volM3 = pkg.volumeM3 || (volCm3 / 1000000).toFixed(4);
+            const volWeight = parseFloat(pkg.volumetricWeight) || (divisor > 0 ? (volCm3 / divisor) : 0);
+            const chgWeight = parseFloat(pkg.chargedWeight) || Math.max(actWeight, volWeight);
+            const isVolumetricLarger = volWeight > actWeight;
+
+            let timeStr = '-';
+            try {
+                if (pkg.createdAt) {
+                    timeStr = new Date(pkg.createdAt).toLocaleString('id-ID', {
+                        weekday: 'long', day: 'numeric', month: 'long', year: 'numeric',
+                        hour: '2-digit', minute: '2-digit'
+                    });
+                }
+            } catch (_) {
+                timeStr = String(pkg.createdAt || '-');
+            }
+
+            const methodLabel = pkg.inputMethod === 'voice' ? '🎙️ SUARA (VOICE)' : '⌨️ MANUAL (KEYBOARD)';
+
+            let photosSectionHtml = '';
+            if (pkg.photos && Array.isArray(pkg.photos) && pkg.photos.length > 0) {
+                photosSectionHtml = `
+                    <div class="detail-photos-section">
+                        <div class="detail-photos-title">
+                            <span>📸 FOTO DOKUMENTASI FISIK (${pkg.photos.length} FOTO)</span>
+                            <span style="font-size:10px; color:var(--accent-green); font-weight:bold;">Tersimpan Offline</span>
+                        </div>
+                        <div style="display:flex; flex-direction:column; gap:10px;">
+                            ${pkg.photos.map((photoData, idx) => `
+                                <div class="detail-photo-card">
+                                    <img src="${photoData}" alt="Foto ${idx+1}" onclick="window.viewDetailFullPhotoByIndex(${pkg.id}, ${idx})" title="Klik untuk lihat ukuran asli" />
+                                    <div class="detail-photo-footer">
+                                        <span style="font-size:11px; font-weight:800; color:var(--text-main);">Foto Fisik #${idx + 1}</span>
+                                        <button class="icon-btn" style="background:var(--accent-green); color:#070D1B; font-weight:bold; border:none; padding:6px 12px; border-radius:6px; cursor:pointer;" onclick="window.saveDetailPhotoByIndex(${pkg.id}, ${idx})">
+                                            💾 Simpan ke Galeri HP
+                                        </button>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                        <button class="icon-btn" style="width:100%; margin-top:10px; justify-content:center; background:rgba(0, 230, 118, 0.15); border:1.5px solid var(--accent-green); color:var(--accent-green); font-weight:900; padding:10px; border-radius:8px; cursor:pointer;" onclick="saveAllPhotosByRecordId(${pkg.id})">
+                            📥 Simpan Semua Foto (${pkg.photos.length}) ke Memori HP
+                        </button>
+                    </div>
+                `;
+            } else {
+                photosSectionHtml = `
+                    <div class="detail-photos-section" style="text-align:center; padding:16px;">
+                        <div style="font-size:26px; margin-bottom:4px;">📷</div>
+                        <div style="font-size:12.5px; font-weight:bold; color:var(--text-main);">Belum ada foto fisik barang</div>
+                        <p style="font-size:11px; color:var(--text-gray); margin-top:3px;">Anda dapat mengambil foto fisik barang sekarang melalui menu edit.</p>
+                        <button class="icon-btn" style="margin-top:10px; background:var(--brand-blue); color:white; border:none; padding:8px 14px; border-radius:8px; font-weight:bold; cursor:pointer;" onclick="closeDetailModal(); openEditModal(${pkg.id});">
+                            + Ambil Foto Sekarang
+                        </button>
+                    </div>
+                `;
+            }
+
+            document.getElementById('modalContent').innerHTML = `
+                <!-- AWB Banner Card -->
+                <div class="detail-awb-banner">
+                    <div class="detail-awb-title">NOMOR AWB / RESI</div>
+                    <div class="detail-awb-value">
+                        <span>${awb}</span>
+                        <button class="icon-btn" onclick="copyAwbToClipboard('${awb}')" style="padding:4px 8px; font-size:11px; border-radius:6px; cursor:pointer;">📋 Salin</button>
+                    </div>
+                    <div class="detail-meta-row">
+                        <span class="detail-meta-badge">📅 ${timeStr}</span>
+                        <span class="detail-meta-badge">${methodLabel}</span>
+                    </div>
+                </div>
+
+                <!-- Hero Charged Weight -->
+                <div class="detail-hero-charged">
+                    <div class="lbl">⚖️ TOTAL BERAT DIKENAKAN (CHARGED WEIGHT)</div>
+                    <div class="val">${chgWeight.toFixed(2)} KG</div>
+                    <div class="note">
+                        ${isVolumetricLarger 
+                            ? `Dikenakan berdasarkan <strong>Berat Volumetrik (${volWeight.toFixed(2)} kg)</strong> karena lebih besar dari Berat Aktual (${actWeight.toFixed(2)} kg).`
+                            : `Dikenakan berdasarkan <strong>Berat Aktual (${actWeight.toFixed(2)} kg)</strong> karena lebih besar atau sama dengan Berat Volumetrik (${volWeight.toFixed(2)} kg).`
+                        }
+                    </div>
+                </div>
+
+                <!-- 4 Breakdown Cards -->
+                <div class="detail-grid-breakdown">
+                    <div class="detail-info-card">
+                        <div class="card-lbl">📏 Dimensi Paket</div>
+                        <div class="card-val">${p} × ${l} × ${t} cm</div>
+                        <div class="card-sub">P: ${p} | L: ${l} | T: ${t} cm</div>
+                    </div>
+                    <div class="detail-info-card">
+                        <div class="card-lbl">📦 Volume Kubikasi</div>
+                        <div class="card-val">${volCm3.toLocaleString('id-ID')} cm³</div>
+                        <div class="card-sub">${volM3} m³</div>
+                    </div>
+                    <div class="detail-info-card">
+                        <div class="card-lbl">⚖️ Berat Aktual</div>
+                        <div class="card-val">${actWeight.toFixed(2)} kg</div>
+                        <div class="card-sub">Timbangan Fisik</div>
+                    </div>
+                    <div class="detail-info-card">
+                        <div class="card-lbl">📐 Berat Volumetrik</div>
+                        <div class="card-val">${volWeight.toFixed(2)} kg</div>
+                        <div class="card-sub">Divisor: ${divisor}</div>
+                    </div>
+                </div>
+
+                <!-- Photos Section -->
+                ${photosSectionHtml}
+            `;
+
+            document.getElementById('modalFooterActions').innerHTML = `
+                <button class="btn-card-action edit" style="flex:1; justify-content:center; padding:10px; font-size:12.5px; border-radius:8px; cursor:pointer;" onclick="closeDetailModal(); openEditModal(${pkg.id});">
+                    ✏️ Edit & Update Foto
+                </button>
+                <button class="btn-card-action del" style="padding:10px 14px; font-size:12.5px; border-radius:8px; cursor:pointer;" onclick="confirmDeleteRecordFromModal(${pkg.id})">
+                    🗑️ Hapus
+                </button>
+            `;
+
+            document.getElementById('detailModal').style.display = 'flex';
+        }
+
+        function closeDetailModal() {
+            document.getElementById('detailModal').style.display = 'none';
+        }
+
+        function handleDetailOverlayClick(event) {
+            if (event.target.id === 'detailModal') {
+                closeDetailModal();
+            }
+        }
+
+        function copyAwbToClipboard(awb) {
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(awb).then(() => {
+                    showToast(`AWB ${awb} disalin ke clipboard!`);
+                }).catch(() => {
+                    showToast(`AWB: ${awb}`);
+                });
+            } else {
+                showToast(`AWB: ${awb}`);
+            }
+        }
+
+        async function confirmDeleteRecordFromModal(id) {
+            const ok = confirm('Yakin ingin menghapus catatan paket ini?');
+            if (ok) {
+                await dbDeletePackage(id);
+                closeDetailModal();
+                showToast('Catatan berhasil dihapus.');
+                loadAllRecords();
+            }
+        }
+
+        // =====================================================================
+        // 11. EDIT PAKET & UPDATE FOTO MODAL
+        // =====================================================================
+        function openEditModal(id) {
+            const pkg = allPackagesList.find(p => p.id === id);
+            if (!pkg) return;
+
+            document.getElementById('editPkgId').value = pkg.id;
+            document.getElementById('editAwb').value = pkg.awb;
+            document.getElementById('editLength').value = pkg.length;
+            document.getElementById('editWidth').value = pkg.width;
+            document.getElementById('editHeight').value = pkg.height;
+            document.getElementById('editActualWeight').value = pkg.actualWeight;
+            document.getElementById('editDivisor').value = pkg.divisor || 6000;
+
+            editModalPhotos = (pkg.photos ? [...pkg.photos] : []);
+            renderEditPhotoSlots();
+            calcEditModal();
+
+            document.getElementById('editModal').style.display = 'flex';
+        }
+
+        function closeEditModal() {
+            document.getElementById('editModal').style.display = 'none';
+        }
+
+        function calcEditModal() {
+            const l = parseFloat(document.getElementById('editLength').value) || 0;
+            const w = parseFloat(document.getElementById('editWidth').value) || 0;
+            const h = parseFloat(document.getElementById('editHeight').value) || 0;
+            const act = parseFloat(document.getElementById('editActualWeight').value) || 0;
+            const div = parseFloat(document.getElementById('editDivisor').value) || 6000;
+
+            const vol = Math.round(l * w * h);
+            const volKg = (vol / div);
+            const chg = Math.max(act, volKg);
+
+            document.getElementById('editResVol').innerText = vol.toLocaleString('id-ID') + ' cm³';
+            document.getElementById('editResVolWeight').innerText = volKg.toFixed(2) + ' kg';
+            document.getElementById('editResCharged').innerText = chg.toFixed(2) + ' kg';
+
+            return { length: l, width: w, height: h, actualWeight: act, divisor: div, volumeCm3: vol, volumetricWeight: parseFloat(volKg.toFixed(2)), chargedWeight: parseFloat(chg.toFixed(2)) };
+        }
+
+        function renderEditPhotoSlots() {
+            const container = document.getElementById('editPhotoRow');
+            let html = '';
+            for (let i = 0; i < 3; i++) {
+                if (i < editModalPhotos.length && editModalPhotos[i]) {
+                    html += `
+                        <div class="photo-slot">
+                            <img src="${editModalPhotos[i]}" alt="Foto ${i+1}" />
+                            <div class="photo-overlay-actions">
+                                <button class="photo-action-btn" title="Ganti" onclick="changeEditPhoto(${i}, event)">&#128257;</button>
+                                <button class="photo-action-btn save" title="Simpan ke HP" onclick="window.saveEditPhotoByIndex(${i})">💾</button>
+                                <button class="photo-action-btn del" title="Hapus" onclick="removeEditPhoto(${i}, event)">&#10006;</button>
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    html += `
+                        <div class="photo-slot" onclick="addEditPhotoSlot(${i})">
+                            <div class="photo-slot-empty">
+                                <span class="icon">&#128247;</span>
+                                <span class="txt">+ Tambah</span>
+                            </div>
+                        </div>
+                    `;
+                }
+            }
+            container.innerHTML = html;
+        }
+
+        function removeEditPhoto(index, event) {
+            if (event) event.stopPropagation();
+            editModalPhotos.splice(index, 1);
+            renderEditPhotoSlots();
+        }
+
+        function changeEditPhoto(index, event) {
+            if (event) event.stopPropagation();
+            targetSlotIndex = index;
+            isEditTarget = true;
+            openCameraPicker(index, true);
+        }
+
+        function addEditPhotoSlot(index) {
+            if (editModalPhotos.length >= 3) {
+                showToast('Maksimal 3 foto fisik barang.');
+                return;
+            }
+            targetSlotIndex = index;
+            isEditTarget = true;
+            openCameraPicker(index, true);
+        }
+
+        function triggerEditPhotoAdd(source) {
+            if (editModalPhotos.length >= 3) {
+                showToast('Maksimal 3 foto fisik barang.');
+                return;
+            }
+            targetSlotIndex = editModalPhotos.length;
+            isEditTarget = true;
+            if (source === 'camera') openCameraPicker(targetSlotIndex, true);
+            else openGalleryPicker(targetSlotIndex, true);
+        }
+
+        async function saveEditedPackage() {
+            const id = parseInt(document.getElementById('editPkgId').value, 10);
+            const pkg = allPackagesList.find(p => p.id === id);
+            if (!pkg) return;
+
+            const awb = document.getElementById('editAwb').value.trim().toUpperCase();
+            if (!awb) {
+                showToast('AWB tidak boleh kosong!');
+                return;
+            }
+
+            const calc = calcEditModal();
+            if (calc.length <= 0 || calc.width <= 0 || calc.height <= 0) {
+                showToast('Dimensi harus lebih dari 0!');
+                return;
+            }
+
+            pkg.awb = awb;
+            pkg.length = calc.length;
+            pkg.width = calc.width;
+            pkg.height = calc.height;
+            pkg.actualWeight = calc.actualWeight;
+            pkg.divisor = calc.divisor;
+            pkg.volumeCm3 = calc.volumeCm3;
+            pkg.volumeM3 = parseFloat((calc.volumeCm3 / 1000000).toFixed(4));
+            pkg.volumetricWeight = calc.volumetricWeight;
+            pkg.chargedWeight = calc.chargedWeight;
+            pkg.photos = editModalPhotos;
+
+            try {
+                await dbUpdatePackage(pkg);
+                showToast('Pembaruan paket dan foto berhasil disimpan!');
+                closeEditModal();
+                loadAllRecords();
+            } catch(e) {
+                showToast('Gagal update paket: ' + e.message);
+            }
+        }
+
+        // =====================================================================
+        // 12. EXPORT EXCEL, CSV, ZIP FOTO, DAN BACKUP/RESTORE
+        // =====================================================================
+        function exportToExcel() {
+            if (allPackagesList.length === 0) {
+                showToast('Tidak ada data untuk diekspor!');
+                return;
+            }
+
+            if (!window.XLSX) {
+                showToast('Library SheetJS belum selesai dimuat.');
+                return;
+            }
+
+            const excelRows = allPackagesList.map((p, i) => ({
+                "Nomor": i + 1,
+                "AWB": p.awb,
+                "Panjang (cm)": p.length,
+                "Lebar (cm)": p.width,
+                "Tinggi (cm)": p.height,
+                "Volume (cm³)": p.volumeCm3,
+                "Berat Aktual (kg)": p.actualWeight,
+                "Berat Volumetrik (kg)": p.volumetricWeight,
+                "Berat Dikenakan (kg)": p.chargedWeight,
+                "Tanggal Input": new Date(p.createdAt).toLocaleString('id-ID'),
+                "Status Foto": (p.photos && p.photos.length > 0) ? `${p.photos.length} Foto` : "Tanpa Foto"
+            }));
+
+            const worksheet = XLSX.utils.json_to_sheet(excelRows);
+            const workbook = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(workbook, worksheet, "Workmate_Volume_Berat");
+
+            const timeStr = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19);
+            XLSX.writeFile(workbook, `FirstLogistics_Workmate_${timeStr}.xlsx`);
+            showToast('File Excel (.xlsx) berhasil diunduh!');
+        }
+
+        function exportToCsv() {
+            if (allPackagesList.length === 0) {
+                showToast('Tidak ada data untuk diekspor!');
+                return;
+            }
+
+            let csv = "Nomor,AWB,Panjang,Lebar,Tinggi,Volume,Berat Aktual,Berat Volumetrik,Berat Dikenakan,Tanggal Input,Status Foto\n";
+            allPackagesList.forEach((p, i) => {
+                const fotoStatus = (p.photos && p.photos.length > 0) ? `${p.photos.length} Foto` : "Tanpa Foto";
+                csv += `${i + 1},"${p.awb}",${p.length},${p.width},${p.height},${p.volumeCm3},${p.actualWeight},${p.volumetricWeight},${p.chargedWeight},"${new Date(p.createdAt).toLocaleString('id-ID')}","${fotoStatus}"\n`;
+            });
+
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `FirstLogistics_Workmate_${Date.now()}.csv`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('File CSV berhasil diunduh!');
+        }
+
+        async function exportPhotosZip() {
+            const packagesWithPhotos = allPackagesList.filter(p => p.photos && p.photos.length > 0);
+            if (packagesWithPhotos.length === 0) {
+                showToast('Tidak ada paket dengan lampiran foto.');
+                return;
+            }
+
+            if (!window.JSZip) {
+                showToast('Library JSZip belum selesai dimuat.');
+                return;
+            }
+
+            showToast('Mengompres foto ke file ZIP...');
+            const zip = new JSZip();
+
+            packagesWithPhotos.forEach(pkg => {
+                pkg.photos.forEach((base64, idx) => {
+                    const data = base64.split(',')[1];
+                    const fileName = `${pkg.awb}_foto_${idx + 1}.jpg`;
+                    zip.file(fileName, data, { base64: true });
+                });
+            });
+
+            const content = await zip.generateAsync({ type: 'blob' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(content);
+            a.download = `Foto_Paket_FirstLogistics_${Date.now()}.zip`;
+            a.click();
+            showToast('File ZIP foto berhasil diunduh!');
+        }
+
+        function backupJsonData() {
+            if (allPackagesList.length === 0) {
+                showToast('Belum ada data untuk dibackup.');
+                return;
+            }
+            const jsonStr = JSON.stringify(allPackagesList, null, 2);
+            const blob = new Blob([jsonStr], { type: 'application/json' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = `FL_Workmate_Backup_${Date.now()}.json`;
+            a.click();
+            showToast('Backup JSON berhasil diunduh!');
+        }
+
+        function triggerRestoreJson() {
+            document.getElementById('restoreFileInput').click();
+        }
+
+        async function handleRestoreFile(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = async (e) => {
+                try {
+                    const data = JSON.parse(e.target.result);
+                    if (!Array.isArray(data)) throw new Error('Format file bukan array JSON paket.');
+
+                    let addedCount = 0;
+                    for (const item of data) {
+                        delete item.id;
+                        await dbSavePackage(item);
+                        addedCount++;
+                    }
+
+                    showToast(`Berhasil merestore ${addedCount} data paket!`);
+                    loadAllRecords();
+                } catch(err) {
+                    alert('Gagal restore JSON: ' + err.message);
+                }
+            };
+            reader.readAsText(file);
+            event.target.value = '';
+        }
+
+        async function confirmClearAllData() {
+            const ok = confirm('PERINGATAN: Apakah Anda yakin ingin MENGHAPUS SEMUA data riwayat paket dari HP ini? Tindakan ini tidak dapat dibatalkan.');
+            if (ok) {
+                await dbClearAllPackages();
+                showToast('Semua data berhasil dibersihkan.');
+                loadAllRecords();
+            }
+        }
+
+        // =====================================================================
+        // 13. DASHBOARD STATISTIK PRODUKTIVITAS
+        // =====================================================================
+        function updateDashboardStats(records) {
+            document.getElementById('dashTotalAwb').innerText = records.length;
+            const totalActual = records.reduce((sum, p) => sum + (p.actualWeight || 0), 0);
+            const totalCharged = records.reduce((sum, p) => sum + (p.chargedWeight || 0), 0);
+            const totalPhotos = records.reduce((sum, p) => sum + ((p.photos && p.photos.length) || 0), 0);
+
+            document.getElementById('dashTotalActual').innerText = totalActual.toFixed(1) + ' kg';
+            document.getElementById('dashTotalCharged').innerText = totalCharged.toFixed(1) + ' kg';
+            document.getElementById('dashTotalPhotos').innerText = totalPhotos;
+        }
+
+        // =====================================================================
+        // 14. TEMA, SETTINGS, & UTILITIES
+        // =====================================================================
+        function toggleTheme() {
+            document.body.classList.toggle('light-mode');
+            const isLight = document.body.classList.contains('light-mode');
+            localStorage.setItem('fl_workmate_theme', isLight ? 'light' : 'dark');
+        }
+
+        if (localStorage.getItem('fl_workmate_theme') === 'light') {
+            document.body.classList.add('light-mode');
+        }
+
+        function openSettingsModal() {
+            const currentDiv = document.getElementById('inputDivisor').value;
+            const newDiv = prompt('Pengaturan Pembagi Volumetrik Default (misal: 6000, 5000, atau 4000):', currentDiv);
+            if (newDiv && !isNaN(newDiv) && Number(newDiv) > 0) {
+                document.getElementById('inputDivisor').value = newDiv;
+                calculateVolumes();
+                showToast('Pembagi volumetrik diperbarui ke ' + newDiv);
+            }
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toastNotif');
+            toast.innerText = msg;
+            toast.style.display = 'block';
+            setTimeout(() => {
+                toast.style.display = 'none';
+            }, 3200);
+        }
+
+        function escapeHtml(str) {
+            return (str || '').replace(/[&<>"']/g, function(m) {
+                return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m];
+            });
+        }
+
+        // Inisialisasi IndexedDB saat load
+        window.addEventListener('DOMContentLoaded', () => {
+            initIndexedDB();
+        });
+    </script>
+</body>
+</html>
