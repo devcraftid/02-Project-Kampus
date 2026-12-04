@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">VehiCare</string>
+    <string name="title_dashboard">Dashboard</string>
+    <string name="title_kendaraan">Kendaraan</string>
+    <string name="title_reminder">Reminder</string>
+    <string name="title_riwayat">Riwayat</string>
+    <string name="title_settings">Pengaturan</string>
+</resources>

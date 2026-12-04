@@ -1,0 +1,20 @@
+<resources>
+    <color name="primary">#2962FF</color>
+    <color name="primary_variant">#0039CB</color>
+    <color name="secondary">#00E5FF</color>
+    <color name="secondary_variant">#00B8D4</color>
+    <color name="background">#F4F7FB</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="error">#FF1744</color>
+    <color name="on_primary">#FFFFFF</color>
+    <color name="on_secondary">#000000</color>
+    <color name="on_background">#1D1D20</color>
+    <color name="on_surface">#1D1D20</color>
+    <color name="on_error">#FFFFFF</color>
+
+    <color name="status_aman">#4CAF50</color>
+    <color name="status_akan_jatuh_tempo">#FFC107</color>
+    <color name="status_hari_ini">#F44336</color>
+    <color name="status_terlambat">#212121</color>
+    <color name="status_selesai">#2196F3</color>
+</resources>

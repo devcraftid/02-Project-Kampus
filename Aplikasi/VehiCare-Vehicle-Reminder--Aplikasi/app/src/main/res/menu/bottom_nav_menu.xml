@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/navigation_dashboard"
+        android:icon="@android:drawable/ic_menu_sort_by_size"
+        android:title="Dashboard" />
+
+    <item
+        android:id="@+id/navigation_kendaraan"
+        android:icon="@android:drawable/ic_menu_directions"
+        android:title="Kendaraan" />
+
+    <item
+        android:id="@+id/navigation_reminder"
+        android:icon="@android:drawable/ic_popup_reminder"
+        android:title="Reminder" />
+
+    <item
+        android:id="@+id/navigation_riwayat"
+        android:icon="@android:drawable/ic_menu_recent_history"
+        android:title="Riwayat" />
+
+    <item
+        android:id="@+id/navigation_settings"
+        android:icon="@android:drawable/ic_menu_manage"
+        android:title="Pengaturan" />
+</menu>

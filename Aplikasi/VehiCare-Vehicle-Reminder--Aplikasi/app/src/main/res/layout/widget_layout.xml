@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp"
+    android:background="@drawable/widget_bg">
+
+    <TextView
+        android:id="@+id/tvWidgetVehicleName"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Vehicle Reminder"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:textColor="#FFFFFF"/>
+
+    <TextView
+        android:id="@+id/tvWidgetPajak"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Pajak: Aman"
+        android:textSize="14sp"
+        android:textColor="#E0E0E0"
+        android:layout_marginTop="8dp"/>
+
+    <TextView
+        android:id="@+id/tvWidgetServis"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Servis: Aman"
+        android:textSize="14sp"
+        android:textColor="#E0E0E0"
+        android:layout_marginTop="4dp"/>
+
+</LinearLayout>

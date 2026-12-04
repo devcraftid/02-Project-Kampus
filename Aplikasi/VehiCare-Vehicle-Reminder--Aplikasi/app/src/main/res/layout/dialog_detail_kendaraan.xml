@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:padding="24dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Detail Kendaraan"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="16dp"
+            android:layout_gravity="center_horizontal"/>
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="150dp"
+            android:layout_height="150dp"
+            app:cardCornerRadius="75dp"
+            app:cardElevation="4dp"
+            app:strokeWidth="0dp"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginBottom="24dp">
+            
+            <ImageView
+                android:id="@+id/ivDetailFoto"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scaleType="centerCrop"
+                android:src="@drawable/circle_background"
+                android:background="#E0E0E0"/>
+        </com.google.android.material.card.MaterialCardView>
+
+        <TextView
+            android:id="@+id/tvDetailNama"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            tools:text="Honda Beat 2024"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:textColor="@color/primary"
+            android:layout_gravity="center_horizontal"/>
+
+        <TextView
+            android:id="@+id/tvDetailPlat"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            tools:text="B 1234 XYZ"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:textColor="#757575"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginBottom="16dp"/>
+
+        <!-- Health Score -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="24dp"
+            app:cardCornerRadius="8dp"
+            app:cardElevation="0dp"
+            app:strokeWidth="1dp"
+            app:strokeColor="#E0E0E0"
+            app:cardBackgroundColor="#F9F9F9">
+            
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:padding="12dp"
+                android:gravity="center_vertical">
+                
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Health Score:"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    android:textColor="#757575"/>
+                    
+                <TextView
+                    android:id="@+id/tvHealthScore"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    tools:text="95 / 100 (Sangat Baik)"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    android:textColor="#4CAF50"
+                    android:gravity="end"/>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Detail Table -->
+        <TableLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:stretchColumns="1">
+
+            <TableRow android:layout_marginBottom="8dp">
+                <TextView android:text="Merk" android:textColor="#757575" android:textStyle="bold" android:paddingEnd="16dp"/>
+                <TextView android:id="@+id/tvDetailMerk" tools:text="Honda" android:textColor="@color/on_surface"/>
+            </TableRow>
+
+            <TableRow android:layout_marginBottom="8dp">
+                <TextView android:text="Tipe" android:textColor="#757575" android:textStyle="bold" android:paddingEnd="16dp"/>
+                <TextView android:id="@+id/tvDetailTipe" tools:text="Matic" android:textColor="@color/on_surface"/>
+            </TableRow>
+
+            <TableRow android:layout_marginBottom="8dp">
+                <TextView android:text="Tahun" android:textColor="#757575" android:textStyle="bold" android:paddingEnd="16dp"/>
+                <TextView android:id="@+id/tvDetailTahun" tools:text="2024" android:textColor="@color/on_surface"/>
+            </TableRow>
+            
+            <TableRow android:layout_marginBottom="8dp">
+                <TextView android:text="Warna" android:textColor="#757575" android:textStyle="bold" android:paddingEnd="16dp"/>
+                <TextView android:id="@+id/tvDetailWarna" tools:text="Hitam" android:textColor="@color/on_surface"/>
+            </TableRow>
+
+            <TableRow android:layout_marginBottom="8dp">
+                <TextView android:text="No. Mesin" android:textColor="#757575" android:textStyle="bold" android:paddingEnd="16dp"/>
+                <TextView android:id="@+id/tvDetailMesin" tools:text="JM123456" android:textColor="@color/on_surface"/>
+            </TableRow>
+
+            <TableRow android:layout_marginBottom="8dp">
+                <TextView android:text="No. Rangka" android:textColor="#757575" android:textStyle="bold" android:paddingEnd="16dp"/>
+                <TextView android:id="@+id/tvDetailRangka" tools:text="MH123456" android:textColor="@color/on_surface"/>
+            </TableRow>
+
+            <TableRow android:layout_marginBottom="8dp">
+                <TextView android:text="BBM" android:textColor="#757575" android:textStyle="bold" android:paddingEnd="16dp"/>
+                <TextView android:id="@+id/tvDetailBBM" tools:text="Pertalite" android:textColor="@color/on_surface"/>
+            </TableRow>
+
+            <TableRow android:layout_marginBottom="8dp">
+                <TextView android:text="Catatan" android:textColor="#757575" android:textStyle="bold" android:paddingEnd="16dp"/>
+                <TextView android:id="@+id/tvDetailCatatan" tools:text="Servis rutin bulan depan" android:textColor="@color/on_surface"/>
+            </TableRow>
+        </TableLayout>
+
+        <Button
+            android:id="@+id/btnTutupDetail"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:text="Tutup"
+            android:layout_marginTop="24dp"/>
+
+    </LinearLayout>
+</ScrollView>
