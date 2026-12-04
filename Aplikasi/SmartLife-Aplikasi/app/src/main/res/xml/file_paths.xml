@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <!-- Expose files saved in context.filesDir/vault -->
+    <files-path name="vault" path="vault/" />
+    <!-- Just in case it's in cache or external cache -->
+    <cache-path name="cache" path="." />
+    <external-cache-path name="external_cache" path="." />
+</paths>

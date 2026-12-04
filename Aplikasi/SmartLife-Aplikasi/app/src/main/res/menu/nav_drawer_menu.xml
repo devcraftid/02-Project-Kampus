@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <group android:checkableBehavior="single">
+        <item
+            android:id="@+id/dashboardFragment"
+            android:icon="@drawable/ic_dashboard"
+            android:title="@string/dashboard"
+            android:checked="true" />
+        <item
+            android:id="@+id/activityManagerFragment"
+            android:icon="@drawable/ic_activities"
+            android:title="@string/activity_manager" />
+        <item
+            android:id="@+id/reminderFragment"
+            android:icon="@drawable/ic_reminder"
+            android:title="@string/reminder" />
+        <item
+            android:id="@+id/financeFragment"
+            android:icon="@drawable/ic_finance"
+            android:title="@string/finance" />
+        <item
+            android:id="@+id/notesFragment"
+            android:icon="@drawable/ic_notes"
+            android:title="@string/catatan" />
+        <item
+            android:id="@+id/habitTrackerFragment"
+            android:icon="@drawable/ic_habit"
+            android:title="@string/habit_tracker" />
+        <item
+            android:id="@+id/calendarFragment"
+            android:icon="@drawable/ic_calendar"
+            android:title="@string/kalender" />
+        <item
+            android:id="@+id/importantDataFragment"
+            android:icon="@drawable/ic_important_data"
+            android:title="@string/data_penting" />
+        <item
+            android:id="@+id/profileFragment"
+            android:icon="@drawable/ic_profile"
+            android:title="@string/profil" />
+    </group>
+</menu>

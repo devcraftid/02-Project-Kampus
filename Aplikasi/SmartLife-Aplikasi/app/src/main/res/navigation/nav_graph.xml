@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/dashboardFragment">
+
+    <fragment
+        android:id="@+id/dashboardFragment"
+        android:name="com.smartlife.app.ui.dashboard.DashboardFragment"
+        android:label="Dashboard"
+        tools:layout="@layout/fragment_dashboard" />
+
+    <fragment
+        android:id="@+id/activityManagerFragment"
+        android:name="com.smartlife.app.ui.activity.ActivityManagerFragment"
+        android:label="Aktivitas"
+        tools:layout="@layout/fragment_activity_manager" />
+
+    <fragment
+        android:id="@+id/reminderFragment"
+        android:name="com.smartlife.app.ui.reminder.ReminderFragment"
+        android:label="Reminder"
+        tools:layout="@layout/fragment_reminder" />
+
+    <fragment
+        android:id="@+id/financeFragment"
+        android:name="com.smartlife.app.ui.finance.FinanceFragment"
+        android:label="Keuangan"
+        tools:layout="@layout/fragment_finance" />
+
+    <fragment
+        android:id="@+id/notesFragment"
+        android:name="com.smartlife.app.ui.notes.NotesFragment"
+        android:label="Catatan"
+        tools:layout="@layout/fragment_notes" />
+
+    <fragment
+        android:id="@+id/habitTrackerFragment"
+        android:name="com.smartlife.app.ui.habit.HabitTrackerFragment"
+        android:label="Habit Tracker"
+        tools:layout="@layout/fragment_habit_tracker" />
+
+    <fragment
+        android:id="@+id/calendarFragment"
+        android:name="com.smartlife.app.ui.calendar.CalendarFragment"
+        android:label="Kalender"
+        tools:layout="@layout/fragment_calendar" />
+
+    <fragment
+        android:id="@+id/importantDataFragment"
+        android:name="com.smartlife.app.ui.importantdata.VaultAuthFragment"
+        android:label="Data Penting"
+        tools:layout="@layout/fragment_vault_auth">
+        <action
+            android:id="@+id/action_vaultAuth_to_vaultDashboard"
+            app:destination="@id/vaultDashboardFragment"
+            app:popUpTo="@id/importantDataFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
+    
+    <fragment
+        android:id="@+id/vaultDashboardFragment"
+        android:name="com.smartlife.app.ui.importantdata.VaultDashboardFragment"
+        android:label="Brankas Privasi"
+        tools:layout="@layout/fragment_vault_dashboard">
+        <action
+            android:id="@+id/action_vaultDashboard_to_vaultAlbums"
+            app:destination="@id/vaultAlbumsFragment" />
+        <action
+            android:id="@+id/action_vaultDashboard_to_vaultMedia"
+            app:destination="@id/vaultMediaFragment" />
+    </fragment>
+    
+    <fragment
+        android:id="@+id/vaultAlbumsFragment"
+        android:name="com.smartlife.app.ui.importantdata.VaultAlbumsFragment"
+        android:label="Album"
+        tools:layout="@layout/fragment_vault_albums">
+        <action
+            android:id="@+id/action_vaultAlbums_to_vaultMedia"
+            app:destination="@id/vaultMediaFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/vaultMediaFragment"
+        android:name="com.smartlife.app.ui.importantdata.VaultMediaFragment"
+        android:label="Media"
+        tools:layout="@layout/fragment_vault_media">
+        <argument
+            android:name="albumId"
+            app:argType="string"
+            app:nullable="true"
+            android:defaultValue="@null" />
+        <argument
+            android:name="type"
+            app:argType="string"
+            app:nullable="true"
+            android:defaultValue="@null" />
+        <argument
+            android:name="albumName"
+            app:argType="string"
+            app:nullable="true"
+            android:defaultValue="@null" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/profileFragment"
+        android:name="com.smartlife.app.ui.profile.ProfileFragment"
+        android:label="Profil"
+        tools:layout="@layout/fragment_profile" />
+
+    <fragment
+        android:id="@+id/moreMenuFragment"
+        android:name="com.smartlife.app.ui.more.MoreMenuFragment"
+        android:label="Lainnya"
+        tools:layout="@layout/fragment_more_menu" />
+    <fragment
+        android:id="@+id/healthDashboardFragment"
+        android:name="com.smartlife.app.ui.health.HealthDashboardFragment"
+        android:label="Kesehatan"
+        tools:layout="@layout/fragment_health_dashboard">
+        <action
+            android:id="@+id/action_healthDashboard_to_healthProfile"
+            app:destination="@id/healthProfileFragment" />
+        <action
+            android:id="@+id/action_healthDashboard_to_weightTracker"
+            app:destination="@id/weightTrackerFragment" />
+        <action
+            android:id="@+id/action_healthDashboard_to_waterTracker"
+            app:destination="@id/waterTrackerFragment" />
+        <action
+            android:id="@+id/action_healthDashboard_to_exerciseTracker"
+            app:destination="@id/exerciseTrackerFragment" />
+        <action
+            android:id="@+id/action_healthDashboard_to_sleepTracker"
+            app:destination="@id/sleepTrackerFragment" />
+        <action
+            android:id="@+id/action_healthDashboard_to_healthCheck"
+            app:destination="@id/healthCheckFragment" />
+        <action
+            android:id="@+id/action_healthDashboard_to_menstrualTracker"
+            app:destination="@id/menstrualTrackerFragment" />
+    </fragment>
+    
+    <fragment
+        android:id="@+id/healthProfileFragment"
+        android:name="com.smartlife.app.ui.health.HealthProfileFragment"
+        android:label="Profil Kesehatan"
+        tools:layout="@layout/fragment_health_profile" />
+        
+    <fragment
+        android:id="@+id/weightTrackerFragment"
+        android:name="com.smartlife.app.ui.health.WeightTrackerFragment"
+        android:label="Berat Badan &amp; BMI"
+        tools:layout="@layout/fragment_weight_tracker" />
+        
+    <fragment
+        android:id="@+id/waterTrackerFragment"
+        android:name="com.smartlife.app.ui.health.WaterTrackerFragment"
+        android:label="Tracker Air"
+        tools:layout="@layout/fragment_water_tracker" />
+
+    <fragment
+        android:id="@+id/exerciseTrackerFragment"
+        android:name="com.smartlife.app.ui.health.ExerciseTrackerFragment"
+        android:label="Aktivitas Olahraga"
+        tools:layout="@layout/fragment_exercise_tracker" />
+
+    <fragment
+        android:id="@+id/sleepTrackerFragment"
+        android:name="com.smartlife.app.ui.health.SleepTrackerFragment"
+        android:label="Tracker Tidur"
+        tools:layout="@layout/fragment_sleep_tracker" />
+
+    <fragment
+        android:id="@+id/healthCheckFragment"
+        android:name="com.smartlife.app.ui.health.HealthCheckFragment"
+        android:label="Pemeriksaan Medis"
+        tools:layout="@layout/fragment_health_check" />
+
+    <fragment
+        android:id="@+id/menstrualTrackerFragment"
+        android:name="com.smartlife.app.ui.health.MenstrualTrackerFragment"
+        android:label="Kesehatan Wanita"
+        tools:layout="@layout/fragment_menstrual_tracker" />
+
+    <fragment
+        android:id="@+id/phoneBookFragment"
+        android:name="com.smartlife.app.ui.phonebook.PhoneBookFragment"
+        android:label="Buku Telp Darurat"
+        tools:layout="@layout/fragment_phone_book" />
+
+    <fragment
+        android:id="@+id/newsFragment"
+        android:name="com.smartlife.app.ui.news.NewsFragment"
+        android:label="Berita Terkini"
+        tools:layout="@layout/fragment_news" />
+
+    <fragment
+        android:id="@+id/newsBookmarkFragment"
+        android:name="com.smartlife.app.ui.news.NewsBookmarkFragment"
+        android:label="Berita Tersimpan"
+        tools:layout="@layout/fragment_news_bookmark" />
+
+    <fragment
+        android:id="@+id/weatherFragment"
+        android:name="com.smartlife.app.ui.weather.WeatherFragment"
+        android:label="Prakiraan Cuaca"
+        tools:layout="@layout/fragment_weather" />
+
+    <fragment
+        android:id="@+id/aiAssistantFragment"
+        android:name="com.smartlife.app.ui.ai.AiAssistantFragment"
+        android:label="AI Assistant"
+        tools:layout="@layout/fragment_ai_assistant" />
+
+</navigation>

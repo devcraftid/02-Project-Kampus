@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Spacing (4px grid) -->
+    <dimen name="spacing_xs">4dp</dimen>
+    <dimen name="spacing_sm">8dp</dimen>
+    <dimen name="spacing_md">16dp</dimen>
+    <dimen name="spacing_lg">24dp</dimen>
+    <dimen name="spacing_xl">32dp</dimen>
+    <dimen name="spacing_xxl">48dp</dimen>
+    <dimen name="spacing_gutter">16dp</dimen>
+    <dimen name="margin_mobile">16dp</dimen>
+    <dimen name="margin_desktop">48dp</dimen>
+
+    <!-- Border radius -->
+    <dimen name="radius_sm">4dp</dimen>
+    <dimen name="radius_default">8dp</dimen>
+    <dimen name="radius_md">12dp</dimen>
+    <dimen name="radius_lg">16dp</dimen>
+    <dimen name="radius_xl">24dp</dimen>
+    <dimen name="radius_full">999dp</dimen>
+
+    <!-- Elevation -->
+    <dimen name="elevation_level0">0dp</dimen>
+    <dimen name="elevation_level1">2dp</dimen>
+    <dimen name="elevation_level2">6dp</dimen>
+    <dimen name="elevation_level3">12dp</dimen>
+
+    <!-- Component sizes -->
+    <dimen name="bottom_nav_height">64dp</dimen>
+    <dimen name="fab_size">56dp</dimen>
+    <dimen name="app_bar_height">64dp</dimen>
+    <dimen name="avatar_size_lg">80dp</dimen>
+    <dimen name="avatar_size_md">48dp</dimen>
+    <dimen name="avatar_size_sm">36dp</dimen>
+    <dimen name="icon_size_lg">28dp</dimen>
+    <dimen name="icon_size_md">24dp</dimen>
+    <dimen name="icon_size_sm">20dp</dimen>
+    <dimen name="icon_size_xs">16dp</dimen>
+    <dimen name="touch_target_min">44dp</dimen>
+
+    <!-- Typography -->
+    <dimen name="text_headline_lg">32sp</dimen>
+    <dimen name="text_headline_md">24sp</dimen>
+    <dimen name="text_headline_sm">20sp</dimen>
+    <dimen name="text_body_lg">16sp</dimen>
+    <dimen name="text_body_md">14sp</dimen>
+    <dimen name="text_label_md">12sp</dimen>
+    <dimen name="text_label_sm">10sp</dimen>
+
+    <!-- Cards -->
+    <dimen name="card_corner_radius">16dp</dimen>
+    <dimen name="card_padding">16dp</dimen>
+    <dimen name="card_padding_lg">20dp</dimen>
+    <dimen name="card_elevation">2dp</dimen>
+
+    <!-- Inputs -->
+    <dimen name="input_corner_radius">8dp</dimen>
+    <dimen name="input_height">56dp</dimen>
+
+    <!-- Divider -->
+    <dimen name="divider_thickness">1dp</dimen>
+
+    <!-- Progress bar -->
+    <dimen name="progress_bar_height">8dp</dimen>
+    <dimen name="progress_bar_corner">4dp</dimen>
+
+    <!-- Dashboard card finance -->
+    <dimen name="finance_card_corner">20dp</dimen>
+</resources>

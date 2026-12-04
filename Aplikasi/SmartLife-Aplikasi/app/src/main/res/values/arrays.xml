@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Activity categories -->
+    <string-array name="categories_activity">
+        <item>Kuliah</item>
+        <item>Pekerjaan</item>
+        <item>Pribadi</item>
+        <item>Lainnya</item>
+    </string-array>
+
+    <!-- Priority levels -->
+    <string-array name="priorities">
+        <item>Tinggi</item>
+        <item>Sedang</item>
+        <item>Rendah</item>
+    </string-array>
+
+    <!-- Activity statuses -->
+    <string-array name="statuses">
+        <item>Belum Dimulai</item>
+        <item>Sedang Berjalan</item>
+        <item>Selesai</item>
+    </string-array>
+
+    <!-- Reminder types -->
+    <string-array name="reminder_types">
+        <item>Aktivitas</item>
+        <item>Meeting</item>
+        <item>Deadline Tugas</item>
+        <item>Ulang Tahun</item>
+        <item>Pembayaran Tagihan</item>
+        <item>Minum Obat</item>
+        <item>Servis Kendaraan</item>
+    </string-array>
+
+    <!-- Finance categories -->
+    <string-array name="categories_finance">
+        <item>Makanan</item>
+        <item>Transportasi</item>
+        <item>Pendidikan</item>
+        <item>Belanja</item>
+        <item>Hiburan</item>
+        <item>Gaji</item>
+        <item>Investasi</item>
+        <item>Lainnya</item>
+    </string-array>
+
+    <!-- Transaction types -->
+    <string-array name="transaction_types">
+        <item>Pemasukan</item>
+        <item>Pengeluaran</item>
+    </string-array>
+
+    <!-- Habit types -->
+    <string-array name="habit_types">
+        <item>Minum Air</item>
+        <item>Olahraga</item>
+        <item>Membaca</item>
+        <item>Belajar</item>
+        <item>Tidur Tepat Waktu</item>
+        <item>Kebiasaan Lain</item>
+    </string-array>
+
+    <!-- Habit units -->
+    <string-array name="habit_units">
+        <item>kali</item>
+        <item>gelas</item>
+        <item>menit</item>
+        <item>jam</item>
+        <item>halaman</item>
+    </string-array>
+
+    <!-- Important document types -->
+    <string-array name="document_types">
+        <item>KTP</item>
+        <item>SIM</item>
+        <item>STNK</item>
+        <item>Paspor</item>
+        <item>BPJS</item>
+        <item>Catatan</item>
+    </string-array>
+
+    <!-- Note types -->
+    <string-array name="note_types">
+        <item>Memo</item>
+        <item>Checklist</item>
+    </string-array>
+
+    <!-- Repeat options -->
+    <string-array name="repeat_options">
+        <item>Tidak</item>
+        <item>Harian</item>
+        <item>Mingguan</item>
+        <item>Bulanan</item>
+    </string-array>
+
+    <!-- Reminder offset options -->
+    <string-array name="reminder_options">
+        <item>Tepat waktu</item>
+        <item>15 menit sebelumnya</item>
+        <item>30 menit sebelumnya</item>
+        <item>1 jam sebelumnya</item>
+    </string-array>
+</resources>

@@ -1,0 +1,221 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SmartLife</string>
+    <string name="app_tagline">Smart Personal Productivity</string>
+
+    <!-- Auth -->
+    <string name="login">Masuk</string>
+    <string name="register">Daftar</string>
+    <string name="logout">Keluar</string>
+    <string name="email_address">Alamat Email</string>
+    <string name="password">Kata Sandi</string>
+    <string name="confirm_password">Konfirmasi Kata Sandi</string>
+    <string name="full_name">Nama Lengkap</string>
+    <string name="forgot_password">Lupa Kata Sandi?</string>
+    <string name="forgot_password_title">Lupa Kata Sandi</string>
+    <string name="forgot_password_desc">Masukkan email Anda dan kami akan mengirimkan link untuk mereset kata sandi.</string>
+    <string name="send_reset_link">Kirim Link Reset</string>
+    <string name="remember_me">Ingat saya selama 30 hari</string>
+    <string name="no_account">Belum punya akun? </string>
+    <string name="have_account">Sudah punya akun? </string>
+    <string name="register_now">Daftar Sekarang</string>
+    <string name="login_now">Masuk</string>
+    <string name="or_continue_with">ATAU LANJUTKAN DENGAN</string>
+    <string name="email_placeholder">nama@email.com</string>
+
+    <!-- Dashboard -->
+    <string name="hello_greeting">Halo, %1$s!</string>
+    <string name="dashboard_subtitle">Berikut aktivitas produktivitas Anda hari ini.</string>
+    <string name="total_saldo">Total Saldo</string>
+    <string name="pemasukan">Pemasukan</string>
+    <string name="pengeluaran">Pengeluaran</string>
+    <string name="reminder_terdekat">Reminder Terdekat</string>
+    <string name="ringkasan_aktivitas">Ringkasan Aktivitas</string>
+    <string name="habit_progress">Habit Progress</string>
+    <string name="tasks_today">%1$d Tugas Hari Ini</string>
+    <string name="in_minutes">Dalam %1$d menit</string>
+    <string name="join_call">Ikuti Panggilan</string>
+    <string name="see_all">Lihat Semua</string>
+    <string name="insight">INSIGHT</string>
+    <string name="no_activities_today">Tidak ada aktivitas hari ini</string>
+    <string name="no_reminders">Tidak ada reminder</string>
+
+    <!-- Activity Manager -->
+    <string name="activity_manager">Aktivitas</string>
+    <string name="add_activity">Tambah Aktivitas</string>
+    <string name="edit_activity">Edit Aktivitas</string>
+    <string name="delete_activity">Hapus Aktivitas</string>
+    <string name="activity_title">Judul Aktivitas</string>
+    <string name="activity_description">Deskripsi</string>
+    <string name="activity_category">Kategori</string>
+    <string name="activity_priority">Prioritas</string>
+    <string name="activity_deadline">Deadline</string>
+    <string name="activity_status">Status</string>
+    <string name="tab_todo">To-Do</string>
+    <string name="tab_schedule">Jadwal</string>
+    <string name="tab_deadline">Deadline</string>
+    <string name="search_activity">Cari aktivitas...</string>
+
+    <!-- Categories -->
+    <string name="cat_kuliah">Kuliah</string>
+    <string name="cat_pekerjaan">Pekerjaan</string>
+    <string name="cat_pribadi">Pribadi</string>
+    <string name="cat_lainnya">Lainnya</string>
+
+    <!-- Status -->
+    <string name="status_belum">Belum Dimulai</string>
+    <string name="status_berjalan">Sedang Berjalan</string>
+    <string name="status_selesai">Selesai</string>
+
+    <!-- Priority -->
+    <string name="priority_tinggi">Tinggi</string>
+    <string name="priority_sedang">Sedang</string>
+    <string name="priority_rendah">Rendah</string>
+
+    <!-- Reminder -->
+    <string name="reminder">Reminder</string>
+    <string name="add_reminder">Tambah Reminder</string>
+    <string name="edit_reminder">Edit Reminder</string>
+    <string name="reminder_title">Judul Reminder</string>
+    <string name="reminder_description">Deskripsi (opsional)</string>
+    <string name="reminder_date">Tanggal</string>
+    <string name="reminder_time">Waktu</string>
+    <string name="reminder_type">Jenis Reminder</string>
+    <string name="rem_aktivitas">Aktivitas</string>
+    <string name="rem_meeting">Meeting</string>
+    <string name="rem_deadline">Deadline Tugas</string>
+    <string name="rem_ultah">Ulang Tahun</string>
+    <string name="rem_tagihan">Pembayaran Tagihan</string>
+    <string name="rem_obat">Minum Obat</string>
+    <string name="rem_servis">Servis Kendaraan</string>
+
+    <!-- Finance -->
+    <string name="finance">Keuangan</string>
+    <string name="add_income">Tambah Pemasukan</string>
+    <string name="add_expense">Tambah Pengeluaran</string>
+    <string name="add_transaction">Tambah Transaksi</string>
+    <string name="edit_transaction">Edit Transaksi</string>
+    <string name="transaction_amount">Nominal</string>
+    <string name="transaction_category">Kategori</string>
+    <string name="transaction_date">Tanggal</string>
+    <string name="transaction_notes">Keterangan</string>
+    <string name="income">Pemasukan</string>
+    <string name="expense">Pengeluaran</string>
+    <string name="savings_goal">Target Tabungan</string>
+    <string name="monthly_chart">Grafik Bulanan</string>
+    <string name="transaction_history">Riwayat Transaksi</string>
+    <string name="fin_makanan">Makanan</string>
+    <string name="fin_transportasi">Transportasi</string>
+    <string name="fin_pendidikan">Pendidikan</string>
+    <string name="fin_belanja">Belanja</string>
+    <string name="fin_hiburan">Hiburan</string>
+    <string name="fin_gaji">Gaji</string>
+    <string name="fin_investasi">Investasi</string>
+    <string name="fin_lainnya">Lainnya</string>
+
+    <!-- Notes -->
+    <string name="catatan">Catatan</string>
+    <string name="add_note">Tambah Catatan</string>
+    <string name="edit_note">Edit Catatan</string>
+    <string name="note_title">Judul Catatan</string>
+    <string name="note_content">Tulis catatan Anda di sini...</string>
+    <string name="search_notes">Cari catatan...</string>
+    <string name="memo_cepat">Memo Cepat</string>
+    <string name="checklist">Checklist</string>
+
+    <!-- Habit -->
+    <string name="habit_tracker">Habit Tracker</string>
+    <string name="add_habit">Tambah Habit</string>
+    <string name="edit_habit">Edit Habit</string>
+    <string name="habit_name">Nama Habit</string>
+    <string name="habit_target">Target Harian</string>
+    <string name="habit_type">Jenis Habit</string>
+    <string name="habit_minum_air">Minum Air</string>
+    <string name="habit_olahraga">Olahraga</string>
+    <string name="habit_membaca">Membaca</string>
+    <string name="habit_belajar">Belajar</string>
+    <string name="habit_tidur">Tidur Tepat Waktu</string>
+    <string name="habit_custom">Kebiasaan Lain</string>
+    <string name="habit_history">Riwayat Habit</string>
+    <string name="daily_progress">Progress Harian</string>
+    <string name="streak_days">%1$d hari berturut-turut!</string>
+    <string name="insight_streak">Anda sudah %1$d hari berturut-turut untuk %2$s! Pertahankan!</string>
+
+    <!-- Calendar -->
+    <string name="kalender">Kalender</string>
+    <string name="today_agenda">Agenda Hari Ini</string>
+    <string name="no_events_today">Tidak ada agenda hari ini</string>
+
+    <!-- Important Data -->
+    <string name="data_penting">Data Penting</string>
+    <string name="important_data">Data Penting</string>
+    <string name="doc_ktp">Nomor KTP</string>
+    <string name="doc_sim">Nomor SIM</string>
+    <string name="doc_stnk">Nomor STNK</string>
+    <string name="doc_paspor">Nomor Paspor</string>
+    <string name="doc_bpjs">Nomor BPJS</string>
+    <string name="doc_catatan">Catatan Penting</string>
+    <string name="enter_number">Masukkan nomor...</string>
+    <string name="tap_to_edit">Ketuk untuk edit</string>
+    <string name="show_number">Tampilkan</string>
+    <string name="hide_number">Sembunyikan</string>
+    <string name="saved">Tersimpan</string>
+
+    <!-- Profile -->
+    <string name="profil">Profil</string>
+    <string name="profile">Profil</string>
+    <string name="account_settings">Pengaturan Akun</string>
+    <string name="edit_profile">Edit Profil</string>
+    <string name="change_password">Ubah Kata Sandi</string>
+    <string name="app_settings">Pengaturan Aplikasi</string>
+    <string name="general">Umum</string>
+    <string name="about_app">Tentang Aplikasi</string>
+    <string name="privacy_policy">Kebijakan Privasi</string>
+    <string name="terms_of_service">Syarat dan Ketentuan</string>
+    <string name="pro_member">Pro Member</string>
+    <string name="change_photo">Ubah Foto</string>
+    <string name="current_password">Kata Sandi Saat Ini</string>
+    <string name="new_password">Kata Sandi Baru</string>
+    <string name="confirm_new_password">Konfirmasi Kata Sandi Baru</string>
+    <string name="about_version">Versi 1.0</string>
+    <string name="about_desc">SmartLife adalah aplikasi manajemen aktivitas pribadi yang membantu Anda mengatur kehidupan sehari-hari dalam satu platform.</string>
+
+    <!-- Common -->
+    <string name="save">Simpan</string>
+    <string name="cancel">Batal</string>
+    <string name="delete">Hapus</string>
+    <string name="edit">Edit</string>
+    <string name="add">Tambah</string>
+    <string name="search">Cari</string>
+    <string name="filter">Filter</string>
+    <string name="done">Selesai</string>
+    <string name="ok">OK</string>
+    <string name="yes">Ya</string>
+    <string name="no">Tidak</string>
+    <string name="confirm_delete">Konfirmasi Hapus</string>
+    <string name="confirm_delete_msg">Apakah Anda yakin ingin menghapus item ini?</string>
+    <string name="confirm_logout_msg">Apakah Anda yakin ingin keluar?</string>
+    <string name="success">Berhasil</string>
+    <string name="error_generic">Terjadi kesalahan. Silakan coba lagi.</string>
+    <string name="error_network">Periksa koneksi internet Anda.</string>
+    <string name="error_email_invalid">Format email tidak valid.</string>
+    <string name="error_password_short">Kata sandi minimal 6 karakter.</string>
+    <string name="error_password_mismatch">Kata sandi tidak cocok.</string>
+    <string name="error_field_empty">Field ini tidak boleh kosong.</string>
+    <string name="loading">Memuat...</string>
+    <string name="no_data">Belum ada data</string>
+    <string name="select_date">Pilih Tanggal</string>
+    <string name="select_time">Pilih Waktu</string>
+    <string name="currency_format">Rp %s</string>
+    <string name="dashboard">Dashboard</string>
+    <string name="today">Hari Ini</string>
+    <string name="yesterday">Kemarin</string>
+    <string name="tomorrow">Besok</string>
+
+    <!-- Notifications -->
+    <string name="notif_channel_id">smartlife_reminders</string>
+    <string name="notif_channel_name">SmartLife Reminders</string>
+    <string name="notif_channel_desc">Notifikasi untuk reminder dan aktivitas SmartLife</string>
+    <string name="notif_reminder_title">Reminder: %1$s</string>
+    <string name="notif_reminder_text">%1$s</string>
+</resources>

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "430444369348",
+    "project_id": "smartlife-5c8aa",
+    "storage_bucket": "smartlife-5c8aa.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:430444369348:android:23f1fc6d6164061a95c091",
+        "android_client_info": {
+          "package_name": "com.smartlife.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBR_TSA3W08JyvsAuvOxM7mCkTSax3mDn8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
